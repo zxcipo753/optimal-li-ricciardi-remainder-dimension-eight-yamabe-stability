@@ -1,0 +1,1953 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=158mm,textheight=243mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Compactness for the optimal Li-Ricciardi remainder and asymptotics for Yamabe stability},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfcreationdate={D:20261230000000+08'00'},
+  pdfsubject={Sharp Sobolev inequalities on closed Riemannian manifolds},
+  pdfkeywords={Conformal Laplacian, Yamabe stability, Weyl curvature, concentration}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\newcommand{\cc}{\mathfrak{c}}
+\newcommand{\expon}{\chi_{\mathrm{exp}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=4000
+\raggedbottom
+\title{Compactness for the optimal Li--Ricciardi remainder\\
+and asymptotics for Yamabe stability}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 30, 2026}
+
+% Use the source as the document identifier in reproducible builds.
+\ifdefined\XeTeXversion
+  \ifdefined\mdfivesum
+    \AtBeginDocument{%
+      \edef\sourceid{\mdfivesum file {\jobname.tex}}%
+      \special{pdf:trailerid [<\sourceid><\sourceid>]}%
+    }
+  \fi
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+On a closed connected manifold with Yamabe constant strictly between zero
+and that of the sphere, we study the least coefficient of the squared
+$L^{2n/(n+2)}$ norm in the sharp Sobolev inequality for the conformal
+Laplacian. We prove that every normalized maximizing sequence is precompact
+through dimension eight. In dimension nine and higher, every such class
+with $W\not\equiv0$ admits metrics for which the coefficient is
+unattained. Any point of nonzero Weyl curvature can be prescribed
+as the unique concentration point. The transition follows by
+balancing the Dirichlet cost of truncating a bubble against the gain in
+its lower norm. We determine the concentration level, prove sharp
+Weyl-weighted estimates, and optimize the regular part of the Green
+profile in the low-dimensional and locally conformally flat cases.
+For $W\not\equiv0$ we also determine how
+the best Yamabe stability constant approaches the one-bubble level
+as the distance exponent $\gamma$ grows. The gap is asymptotic to
+an explicit positive multiple of $\gamma^{-4(n-2)/((n+2)(n-6))}$
+for $n\ge7$. In dimension six we compute the leading coefficient of
+$\sqrt{\gamma}$ in the logarithm of the reciprocal gap.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A concentrating Sobolev bubble on a curved manifold nearly saturates
+the Euclidean inequality. Its first curvature correction can be measured
+by a lower norm. When the coefficient of this norm is optimal, can a
+sequence of bubbles do as well as every function on the manifold?
+For the remainder of Li and Ricciardi the answer depends on the dimension.
+The decisive variation is to remove part of the bubble at a radius that
+shrinks more slowly than its core.
+
+\subsection{The best coefficient}
+Let $(M,g)$ be smooth, closed and connected, of dimension $n\ge3$.
+With $\Delta=\operatorname{div}\nabla$ and scalar curvature $R_g$, set
+\[
+ a=\frac{n-2}{2},\qquad \cc_n=\frac{n-2}{4(n-1)},\qquad
+ p=\frac{2n}{n-2},\qquad q=p'=\frac{2n}{n+2}.
+\]
+We use $L=L_g=-\Delta+\cc_n R_g$ and write $E(u,v)$ for its bilinear form,
+$E(u)=E(u,u)$. All spaces are real. Unless otherwise indicated, integrals
+and norms on $M$ use $\dd V=\dd V_g$. Put
+\[
+ S=\frac{n(n-2)}4 |S^n|^{2/n},\qquad
+ Y=\inf_{0\ne u\in H^1(M)}\frac{E(u)}{\|u\|_p^2},\qquad
+ D(u)=S\|u\|_p^2-E(u).
+\]
+Here $S$ is the sharp Euclidean energy constant, or equivalently the
+Yamabe constant of the round sphere in these units. Throughout we assume
+\[
+                         0<Y<S.
+\]
+In particular $\|u\|_E=E(u)^{1/2}$ is equivalent to the $H^1$ norm.
+Indeed $Y>0$ controls the critical norm and hence the $L^2$ norm, and
+boundedness of $R_g$ gives the gradient bound. We impose no spin or
+orientability assumption.
+
+For a smooth positive function $f$ define
+\begin{equation}\label{eq:problem}
+ C_f=\sup_{u\in H^1(M)\setminus\{0\}}\frac{D(u)}{\|fu\|_q^2},
+ \qquad
+ I_f(\alpha)=\inf_{\|u\|_p=1}\bigl(E(u)+\alpha\|fu\|_q^2\bigr).
+\end{equation}
+Thus $C_f$ is the least $C$ for which
+$S\|u\|_p^2\le E(u)+C\|fu\|_q^2$ for all $u$. The weight parametrizes
+the conformal class. If $g'=fg$ and $u'=f^{-(n-2)/4}u$, then
+\[
+ D_{g'}(u')=D_g(u),\qquad
+ \|u'\|_{p,g'}=\|u\|_{p,g},\qquad \|u'\|_{q,g'}=\|fu\|_{q,g}.
+\]
+The last identity follows from $n/2-q(n-2)/4=q$.
+Consequently $C_f(g)=C_1(fg)$.
+
+We call the quotient \emph{compact} if every maximizing sequence with
+$\|u_j\|_p=1$ has a strongly $H^1$-convergent subsequence. Its
+\emph{concentration level} is the supremum of the upper limits of
+the quotient over such normalized sequences with $u_j\rightharpoonup0$
+in $H^1$, without any maximizing assumption. We use this definition also
+for other denominators below. The quotients are unchanged by passage
+to absolute values, since a real Sobolev function has zero gradient
+almost everywhere on its zero set.
+
+Write $F=|W_g|_g$ for the full tensor norm of the Weyl curvature and put
+$U(z)=(1+|z|^2)^{-a}$, $P=\|U\|_{p,\R^n}^2$. For $n\ge7$ let
+\begin{equation}\label{eq:level}
+ I=\int_{\R^n}U^q,\qquad
+ A_n=\frac{\cc_n}{12n}\frac{\int_{\R^n}|z|^2 U^2}{I^{2/q}},
+ \qquad B_f=A_n\max_M\frac{F^2}{f^2}.
+\end{equation}
+Set $B_f=0$ at $n=6$. For $3\le n\le5$ take $B_f=\mathfrak m_T$
+from \eqref{eq:mass} with $T(u)=\|fu\|_q$.
+
+\begin{theorem}[Compactness and the dimension threshold]\label{thm:compact}
+One has $0<C_f<\infty$, and the concentration level in \eqref{eq:problem}
+is $B_f$. The quotient is compact if and only if $C_f>B_f$.
+Every normalized maximizing sequence has a subsequence converging strongly
+to an extremal or concentrating as a single Euclidean Sobolev bubble
+up to sign and normalization, as in \eqref{eq:fit}. At equality there
+are concentrating maximizing sequences. In this case, for $n\ge7$, their possible
+limiting centers are precisely the maximizers in \eqref{eq:level}.
+\begin{enumerate}
+\item For $3\le n\le8$ one always has $C_f>B_f$. The same conclusion
+holds in every dimension if $g$ is locally conformally flat.
+\item For $n\ge9$, in every class under consideration with
+$W_g\not\equiv0$, fix any $o$ with $F(o)>0$. There is a smooth
+representative for which $C_1=B_1$ is unattained and all concentration
+is at $o$.
+\item For $n\ge9$ and $W_g\not\equiv0$, the class admits a representative
+with compact quotient if and only if there exists $v\in H^1(M)$ with
+\[
+                       D(v)> A_n\|Fv\|_q^2 .
+\]
+Every class with $W_g\not\equiv0$ satisfying this variational criterion
+admits representatives with strict inequality, with equality attained by an extremal,
+and with equality unattained. Such classes exist in each dimension $n\ge9$.
+\end{enumerate}
+\end{theorem}
+
+The criterion in part (iii) leaves open whether every class with
+$W_g\not\equiv0$ passes the test. In the locally conformally flat case
+the test holds trivially when $Y<S$, whereas $B_f=0<C_f$ in these
+dimensions. Attainment at equality is therefore a separate issue only
+when the concentration level is positive.
+
+\begin{theorem}[Minimizers and their scale]\label{thm:rate}
+If $0\le\alpha<C_f$, then $I_f(\alpha)<S$ and there is a nonnegative
+minimizer. It satisfies, weakly,
+\begin{equation}\label{eq:pde}
+ Lu+\alpha\|fu\|_q^{2-q}f^qu^{q-1}=I_f(\alpha)u^{p-1}.
+\end{equation}
+For $\alpha\ge C_f$ the infimum is $S$. At $\alpha=C_f$ the minimizers
+are exactly the normalized extremals for $C_f$, and for $\alpha>C_f$
+there are none. As $\alpha\uparrow C_f$, the minimizers are precompact
+if an extremal exists at $C_f$ and concentrate otherwise.
+
+For the nonattainment weights \eqref{eq:weights} with sufficiently large
+parameter, the scale is asymptotic to a positive multiple of
+$\sqrt{C_f-\alpha}$ and $S-I_f(\alpha)$ to a positive multiple of
+$(C_f-\alpha)^3$. The constants are given in \eqref{eq:rate}.
+For these weights there is $c>0$ such that
+\[
+ E(u)+C_f\|fu\|_q^2-S\|u\|_p^2\ge c\|u\|_{2n/(n+4)}^2
+ \qquad(u\in H^1(M)).
+\]
+No larger Lebesgue exponent is possible in this lower bound.
+\end{theorem}
+
+The last estimate transfers to the unweighted representative by
+equivalence of the lower norms. The dimension threshold concerns the
+optimal remainder and the minimization problem with the lower-order
+term in \eqref{eq:pde}. It makes no assertion about compactness of
+all solutions of the unperturbed Yamabe equation.
+
+\subsection{Refinements of the Sobolev inequality}
+Li and Ricciardi announced their inequality in 2002 \cite{LRshort}.
+In the full paper \cite[Theorems 1.1 and 1.3]{LR} they proved finiteness
+with the exponent $q$ for $n\ge6$ and with exponent one in the locally
+conformally flat case. Their Remark 1.2 and formulas (1.6)--(1.7)
+explain the obstruction to lowering $q$ in the presence of Weyl
+curvature. Their Questions 1.4 and 1.5 ask for refinements involving
+global geometric data and the Weyl tensor, respectively. For the
+positive classes considered here, Theorem~\ref{thm:mass} identifies
+the optimal coefficient near concentration in terms of the Green
+function. The next theorem separates the Weyl term from an error
+in a smaller norm.
+
+\begin{theorem}[Weyl remainder]\label{thm:weyl}
+For $n\ge7$ put
+\[
+ s=\frac{2(n+2)}{3n-2},\qquad k=\min\{6,s(n-2)\},\qquad
+ r_*=\frac{2n}{n-2+k}.
+\]
+There is a constant $C_g$ such that
+\begin{equation}\label{eq:weyl}
+ D(u)\le A_n\|Fu\|_q^2+C_g\|u\|_{r_*}^2
+ \qquad (u\in H^1(M)).
+\end{equation}
+On each metric with $W_g\not\equiv0$ the first coefficient cannot be
+decreased even if the error uses any fixed $1\le r<q$. With first
+coefficient $A_n$, no smaller $r_*$ works for all metrics in the
+stated class. At seven and eight this obstruction holds on every
+metric with $W_g\not\equiv0$.
+
+For $n=6$, let $v_6$ be the Euclidean unit ball volume and use the
+following $L^{3/2,2}$ convention, with $h^*$ the decreasing rearrangement
+of $|h|$ relative to $g$,
+\[
+ \mathcal L(h)^2=\int_0^{\vol(M)} t^{1/3}h^*(t)^2\dd t.
+\]
+Then
+\begin{equation}\label{eq:lorentz}
+ D(u)\le \frac{\cc_6}{72v_6^{1/3}}\mathcal L(Fu)^2+C_g\|u\|_1^2.
+\end{equation}
+The displayed first coefficient is sharp whenever $W_g\not\equiv0$.
+\end{theorem}
+
+\subsection{The role of the tail}
+For the classical $L^2$ second constant, Djadli and Druet \cite{DD}
+give an alternative between the scalar-curvature lower bound being
+sharp and the existence of extremals. Robert \cite[Theorem 1.1]{Robert}
+constructs conformal representatives with nonattainment for that problem.
+His hypotheses require vanishing of the Weyl tensor and its derivatives
+through order one at the chosen point for $n\ge6$, and through order
+two for $n=5$. Here $q<2$, so the lower term in \eqref{eq:pde} includes
+a global norm and is sublinear in $u$ at zero. In our construction the
+chosen point has \emph{nonvanishing} Weyl tensor. There the leading
+curvature term and the squared lower norm both have order $\lambda^4$
+for a bubble of scale $\lambda$.
+
+To decide strictness at this common order, cut off the bubble at
+physical radius $\lambda T$, with $1\ll T\ll\lambda^{-1}$.
+The Dirichlet cost is of order $T^{2-n}$, while the saving in the
+squared lower norm is of order $\lambda^4 T^{-n(n-6)/(n+2)}$.
+Balancing them gives the power $2(n^2-4)/(3n-2)$ of $\lambda$.
+It crosses six between dimensions eight and nine. Below the crossing
+the saving can dominate the next geometric term. Above it we can
+prescribe the sign of the sixth-order term by varying the metric.
+To turn this observation into nonattainment we need a bound for
+\emph{every} concentrating sequence, including perturbations that
+reduce the tail. Sections~\ref{sec:fit}--\ref{sec:cutoff} give this
+bound. Section~\ref{sec:prescribe} constructs the metrics and proves
+the scale law. Sections~\ref{sec:jet} and~\ref{sec:six} complete the
+sharpness and endpoint arguments.
+
+\subsection{Yamabe stability}
+A different lower norm appears when one projects onto the cone of Yamabe
+minimizers. Let $\mathcal O$ denote the positive rays through the
+nonnegative minimizers of $Y$. For $\gamma\ge2$ consider the largest
+$c_\gamma$ for which, for nonzero $u\ge0$,
+\[
+ E(u)^{(\gamma-2)/2}\bigl(E(u)-Y\|u\|_p^2\bigr)
+ \ge c_\gamma\,\dist_E(u,\mathcal O)^\gamma .
+\]
+Engelstein, Neumayer and Spolaor \cite[Theorem 1.1]{ENS} give a
+finite admissible power with positive constant. The local power matters
+even in a simple product geometry. On
+$S^1(1/\sqrt{n-2})\times S^{n-1}(1)$ the minimizers are constants,
+so projection amounts to subtracting the mean. Frank
+\cite[Theorem 3 and Remark 11]{Frank} proves the sharp fourth-power
+estimate there. This locally conformally flat example illustrates
+why one must allow degeneracy at the minimizing cone.
+
+Andrade, K\"onig, Ratzkin and Wei \cite[(1.8), Theorems 1.2--1.4]{AKRW}
+study this quotient for fixed $\gamma$. They identify the local and
+one-bubble obstructions, prove attainment under strict separation, and
+prove $c_\gamma<b_0:=1-Y/S$ for $n\ge6$ with $W_g\not\equiv0$.
+Their Theorem 1.4 states a sufficient Green mass comparison in the
+complementary regime. We give the normalization explicitly in
+Section~\ref{sec:stability}. The concentration arguments, the comparison
+at fixed exponent and all coefficients used here are derived below
+independently of that preprint. Our external inputs are published
+results, in particular the Euclidean stability estimate of Bianchi and
+Egnell \cite{BE}, conformal normal coordinates \cite{LP}, the splitting
+lemma of Br\'ezis and Lieb \cite{BL}, and the finite power in \cite{ENS}.
+We need no sign theorem for the Green mass.
+
+Sections~\ref{sec:mass} and~\ref{sec:stability} optimize the first
+correction at concentration and characterize when all sufficiently
+large exponents force concentration. If $n\ge6$ and $W_g\not\equiv0$,
+Theorem~\ref{thm:large} gives the positive constants in
+\[
+ \begin{aligned}
+ b_0-c_\gamma &\sim C_g\,\gamma^{-4(n-2)/((n+2)(n-6))} &&(n\ge7),\\
+ \log\frac{1}{b_0-c_\gamma} &\sim C_g\sqrt{\gamma} &&(n=6).
+ \end{aligned}
+\]
+The second line is a logarithmic equivalent only. The projection is
+sensitive to the bubble far outside its core. Optimizing that part
+of the function produces a second radius $\gamma^{-1/(n+2)}$ and
+an explicit limiting correction in the energy norm.
+
+\section{Reduction to one bubble}\label{sec:fit}
+We begin with the part of the argument common to both quotients.
+A concentrating sequence whose energy is asymptotically minimal admits
+a fit by a single bubble. The scale of the error will vary with the
+application. We therefore keep its linear interaction with the bubble
+and estimate the quadratic part on the orthogonal complement of the
+bubble parameters.
+
+\subsection{Coordinates and bubbles}
+On $\R^n$ we use the sharp Sobolev inequality and its extremals
+$cU_{\lambda,y}$, where
+$U_{\lambda,y}=\lambda^{-a}U((\,\cdot-y)/\lambda)$.
+In particular, $S P=\int_{\R^n}|\nabla U|^2$ and
+$S P^{1-p/2}=n(n-2)$. The Bianchi--Egnell inequality \cite{BE}
+controls the squared homogeneous gradient distance to this family
+by a constant times the Euclidean deficit.
+
+By Lee and Parker \cite[Theorems 5.1 and 5.2]{LP}, we may take
+normal coordinates $z$ centered at $x$ for
+$\hat g_x=\rho_x^{4/(n-2)}g$ with $\rho_x(x)=1$, $d\rho_x(x)=0$.
+For a fixed integer $N>2n+10$ the volume density is
+$J=1+O(r^N)$, $r=|z|$, and $\partial_r\log J=O(r^{N-1})$.
+With $\Delta_0=\sum_i\partial_i^2$ we have
+\begin{equation}\label{eq:normal}
+R_{\hat g_x}(0)=0,\quad dR_{\hat g_x}(0)=0,\quad
+ \Delta_0 R_{\hat g_x}(0)=-|W_g(x)|^2/6.
+\end{equation}
+The last sign corresponds to our convention for the Laplacian.
+Finite jets suffice. The inductive construction solves invertible
+linear equations on homogeneous polynomials depending smoothly on the center, and we
+cut off the logarithm of the conformal factor. This gives smooth dependence on each
+of finitely many coordinate neighborhoods with slightly larger ambient
+neighborhoods. All estimates below are uniform on their closures.
+
+In the locally conformally flat case one can instead take a flat representative on
+the small ball, smooth in the center, by scaling a fixed local flattening to give
+$\rho_x(x)=1$. For that choice only bounded first derivatives of $\rho_x$ are
+needed.
+
+Use a fixed smooth radial cutoff $0\le\chi\le1$ supported inside the coordinate ball
+and equal to one near its center. In the original metric put
+\[
+B=B_{\lambda,x}=\rho_x\chi U_{\lambda,0},\qquad
+ U_{\lambda,0}(z)=\left(\frac{\lambda}{\lambda^2+r^2}\right)^a.
+\]
+Here $U_\lambda=U_{\lambda,0}$ when no Euclidean translation is specified. We extend
+functions with this cutoff by zero. The energy and the critical norm can be computed
+in the hatted metric after division by $\rho_x$. In a weighted $q$-norm the weight
+becomes $\hat f=f\rho_x^{-4/(n-2)}$, which for $f=F$ is $|W_{\hat g_x}|$.
+
+\begin{lemma}[Fitting and coercivity]\label{thm:fit}
+Suppose $\|u_j\|_p=1$, $u_j\rightharpoonup0$ in $H^1$ and
+$E(u_j)\le S+o(1)$. Pass to a subsequence. After multiplication by
+real scalars of absolute value tending to $\sqrt P$, the sequence,
+still denoted by $u_j$, has the representation
+\begin{equation}\label{eq:fit}
+\begin{gathered}
+ u_j=B_j+w_j,\qquad B_j=B_{\lambda_j,x_j},\qquad
+ \lambda_j\to0,\qquad \|w_j\|_E\to0,\\
+ w_j\perp_E\operatorname{span}\{B_j,\lambda_j\partial_\lambda B_j,
+                 \lambda_j\partial_{x_i}B_j:1\le i\le n\}.
+ \end{gathered}
+\end{equation}
+In this normalization the bubble has amplitude one.
+Suppressing the index $j$ and writing
+$R_B=LB-S\|B\|_p^{2-p} B^{p-1}$, we have, for some uniform $c>0$ and all
+sufficiently large $j$,
+\begin{equation}\label{eq:coercive}
+D(B+w)\le D(B)-2\langle R_B,w\rangle-cE(w).
+\end{equation}
+Moreover, if the functions $z_j$ are bounded in $H^1$, satisfy the orthogonality
+in~\eqref{eq:fit}, and $z_j\rightharpoonup z$, then
+\begin{equation}\label{eq:weak}
+\liminf_j\big(E(z_j)-(p-1)S\|B_j\|_p^{2-p}
+                  \int B_j^{p-2}z_j^2\big)\ge E(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Localization.}
+The almost sharp inequality
+\[
+(S-\epsilon)\|v\|_p^2\le E(v)+C_\epsilon\|v\|_2^2
+\]
+follows by taking sufficiently small charts, applying the Euclidean inequality to
+$\chi_i v$ with $\sum\chi_i^2=1$, and using the triangle inequality in $L^{p/2}$ and
+the product rule.
+
+Hence $E(u_j)\to S$. Extract weak measure limits $\nu,\mu$ of $|u_j|^p\dd V,|\nabla
+u_j|^2\dd V$. Applying the inequality to $\phi u_j$, using $u_j\to0$ in $L^2$ and
+sending $\epsilon$ to zero gives
+\[
+S\left(\int |\phi|^p\dd\nu\right)^{2/p}\le\int\phi^2\dd\mu.
+\]
+Smooth approximation with respect to both measures gives the inequality for
+indicators. Since $\nu(M)=1,\ \mu(M)=S$, applying it to a set and its
+complement rules out any intermediate $\nu$-mass. Thus both measures are supported
+at one point.
+
+Cut off in a chart about this point. On each fixed exterior annulus the energy and
+critical norm tend to zero. Consequently freezing the metric at the point changes
+both integrals by $o(1)$, first on the exterior and then by shrinking the interior.
+The Euclidean zero extensions are Sobolev near-extremizers. By \cite{BE} there is a
+single bubble, of amplitude tending in absolute value to $1/\sqrt P$, with vanishing
+gradient error. Its center tends to the point and its scale tends to zero by the
+probability measure limit.
+
+Replacing the frozen chart bubble by $B_{\lambda,x}$ changes the error by $o(1)$ in
+$H^1$. Indeed, at the moving center the rescaled transition maps tend in $C^1$ on
+bounded sets to an isometry, the factors tend to one, and the gradient tails are
+bounded by the Euclidean tails times a uniform constant plus a vanishing $L^2$
+cutoff error.
+
+\emph{Choice of parameters.} To impose orthogonality, minimize the squared
+$E$-distance over amplitude, center and scale. Allow the center to move within
+$L\lambda$ of the approximate center and the scale to vary between $\lambda/L$ and
+$L\lambda$, for fixed $L>2$. Restrict the amplitude to a compact interval away from
+zero with its limiting value in the interior. The distance is $o(1)$ at the initial
+approximation. On the boundary it is separated from zero by rescaling and the
+distinctness of the limiting Euclidean parameters. At the interior minimum
+differentiate and divide by the fitted amplitude. This proves~\eqref{eq:fit}.
+
+\emph{The transverse space.} Take a sequence satisfying the orthogonality
+in~\eqref{eq:fit}, with $E(z_j)=1$. Cut off $z_j/\rho_{x_j}$ and rescale it by
+$\lambda_j^a$ at the bubble. The rescaled functions have bounded homogeneous
+gradient norm by the chart bounds, the product rule and Sobolev embedding. A
+subsequence converges weakly in $\dot H^1(\R^n)$ and strongly in
+$L^2_{\mathrm{loc}}$ to $Z$, with $\int|\nabla Z|^2\le1$.
+
+To see the last bound, first split off the weak $H^1$ limit $z$. Its rescaling tends
+to zero locally by absolute continuity of its $L^p$ integral. The remainder has
+vanishing $L^2$ norm, so its total gradient energy tends to $1-E(z)$, and lower
+semicontinuity on every rescaled ball gives the bound.
+
+The rescaled tangent functions converge in gradient norm to the Euclidean amplitude,
+scale and translation directions. Differentiating the chart formula at
+fixed physical point gives $\partial_x z=-\mathrm{Id}+O(r)$ in centered orthonormal
+frames, with first spatial derivatives bounded. Terms from the derivatives of the
+multiplier and the cutoff that carry a factor $\lambda$ vanish, and the remaining
+gradients outside $|z|\le L\lambda$ are controlled by the $L^2$ tails of $\nabla
+U,\nabla^2 U, |z|\nabla^2U$ in rescaled variables and $o(1)$. Thus $Z$ is
+gradient-orthogonal to these directions. Also
+\[
+\int B_j^{p-2}z_j^2\longrightarrow \int U^{p-2}Z^2,
+\]
+by local convergence and H\"older on the tails with $U^{p-2}\in L^{n/2}$.
+
+On this orthogonal space,
+\[
+(p-1)n(n-2)\int U^{p-2} Z^2
+ \le \frac{n}{n+4}\int|\nabla Z|^2.
+\]
+To see this, divide by the stereographic conformal factor $2^a U$. The energy
+becomes the round energy with constant potential $n(n-2)/4$, the weighted integral
+becomes one quarter of the round squared $L^2$ norm, and the omitted modes are the
+constants and first harmonics.
+
+The next eigenvalue is $2(n+1)$. The ratio of the potential coefficient to the
+energy on this mode is
+\[
+\frac{n(n+2)/4}{2(n+1)+n(n-2)/4}=\frac n{n+4}.
+\]
+As $S\|B\|_p^{2-p}\to n(n-2)$, this proves uniform coercivity on the transverse
+space. More explicitly, if this failed for a constant smaller than $4/(n+4)$, a
+contradicting sequence of unit vectors would have a subsequential limit as above and
+the potential term would have limsup at most $n/(n+4)$.
+
+For~\eqref{eq:weak}, split off $z$ as above and use $\int|\nabla Z|^2\le\liminf
+E(z_j-z)$ along a subsequence realizing the liminf. This also works without unit
+normalization.
+
+\emph{Expansion of the deficit.} Taylor expansion gives
+\[
+\begin{aligned}
+D(B+w)={}&D(B)-2\langle R_B,w\rangle-E(w)\\
+ &+(p-1)S\|B\|_p^{2-p}\int B^{p-2}w^2\\
+ &-(p-2)S\|B\|_p^{2-2p}\left(\int B^{p-1}w\right)^2+o(E(w)).
+\end{aligned}
+\]
+The last explicit term is nonpositive. The Taylor remainder is $o(\|w\|_p^2)$
+uniformly for $\|B\|_p$ in a compact subset of $(0,\infty)$, by continuity of
+$v\mapsto |v|^{p-2}$ from $L^p$ to $L^{p/(p-2)}$ with the usual power difference
+bound on bounded balls. For $2<p<3$ one uses the H\"older continuity of the power
+$p-2$. This proves~\eqref{eq:coercive}.
+\end{proof}
+
+\section{Bubble estimates and the concentration level}\label{sec:bubble}
+\subsection{The curvature expansion}
+Write $\ell=\log(1/\lambda)$ for small $\lambda$ and $H_n=A_n I^{2/q}$
+for $n\ge7$. The following bounds are uniform in the center. With
+$e_7=\lambda^5$, $e_8=\lambda^6\ell$, and $e_n=\lambda^6$ for $n\ge9$,
+we have
+\begin{equation}\label{eq:expansion}
+D(B)=
+ \begin{cases}
+ O(\lambda^{n-2}) & 3\le n\le5,\\
+ \cc_6 |S^5| F(x)^2\lambda^4\ell/72+O(\lambda^4)&n=6,\\
+ H_n F(x)^2\lambda^4+O(e_n)& n\ge7.
+\end{cases}
+\end{equation}
+For $n\ge9$ the last error is more precisely $J_0(x)\lambda^6+o(\lambda^6)$, where
+\[
+J_0(x)=-\frac{\cc_n\,\Delta_0^2 R_{\hat g_x}(0)}{8n(n+2)}
+                    \int_{\R^n}|z|^4 U^2 .
+\]
+The residual satisfies
+\begin{equation}\label{eq:residual}
+\|R_B\|_{E^*}\le C\begin{cases}
+ \lambda^a & n<10,\\
+ \lambda^4(1+\ell)^{1/q} & n=10,\\
+ \lambda^4 & n>10 .
+ \end{cases}
+\end{equation}
+
+The full Euclidean bubble satisfies $-\Delta_0 U=n(n-2)U^{p-1}$. The critical
+integral changes by $O(\lambda^n)$ under cutoff and the $J-1$ perturbation. The
+gradient integral changes by $O(\lambda^{n-2})$, since the radial derivative has
+exactly Euclidean length in normal coordinates and $|U_\lambda'|\le C\lambda^a
+r^{1-n}$.
+
+The angular average of $R_{\hat g_x}$ is
+\[
+-F(x)^2 r^2/(12n)+r^4\Delta_0^2R_{\hat g_x}(0)/(8n(n+2))+O(r^5)
+\]
+by~\eqref{eq:normal} and the second and fourth spherical moments. Integrating
+against $U_\lambda^2$ gives~\eqref{eq:expansion}. The two radial densities at
+infinity have orders $r^{5-n}$ and $r^{7-n}$, so the second moment is logarithmic at
+six and the fourth at eight. Above eight, dominated convergence after scaling the
+fourth moment gives the stated remainder uniformly.
+
+For~\eqref{eq:residual}, the contributions from the cutoff annulus and
+$(\partial_r\log J)\partial_r U_\lambda$ are $O(\lambda^a)$ in $L^q$, and the error
+in $S\|B\|_p^{2-p}$ is $O(\lambda^n)$. For the potential term, $\|r^2
+U_\lambda\|_{L^q(r<r_0)}$ is bounded by
+\[
+C\lambda^4\left(1+\int_1^{r_0/\lambda} t^{n-1-(n-4)q}\dd t\right)^{1/q}.
+\]
+Since $(n-4)q-n=n(n-10)/(n+2)$, duality gives~\eqref{eq:residual}. In a locally flat
+chart the potential and volume errors vanish, so $D(B)=O(\lambda^{n-2})$,
+$\|R_B\|_{E^*}=O(\lambda^a)$ in all dimensions.
+
+\subsection{Concentration in dimensions six and higher}
+For any critically normalized weakly null sequence with $D(u_j)\ge0$, the fit~\eqref{eq:fit}
+and Young's inequality in~\eqref{eq:coercive} give $cE(w)/2\le
+D(B)+C\|R_B\|_{E^*}^2$. By~\eqref{eq:expansion} and~\eqref{eq:residual},
+\begin{equation}\label{eq:wsize}
+E(w)\le C\begin{cases}
+ \lambda^{n-2} & n\le5,\\
+ \lambda^4\ell & n=6,\\
+ \lambda^4 & n\ge7 .
+ \end{cases}
+\end{equation}
+For $n\ge7$, on $|z|\le L\lambda$, the $L^q$ norm of $\hat f w/\rho_x$ is
+$o(\lambda^2)$ for fixed $L$, by H\"older and $n(1/q-1/p)=2$. Taking $L\to\infty$
+after the sequence limit and using~\eqref{eq:coercive} and~\eqref{eq:residual} for
+the numerator gives, if $x\to x_*$,
+\[
+\liminf\frac{\|fu\|_q^2}{\lambda^4}\ge f(x_*)^2 I^{2/q},
+ \qquad
+ \limsup\frac{D(u)}{\lambda^4}\le H_n F(x_*)^2.
+\]
+Every pointwise ratio is realized in the limit by the corresponding $B$ since $U\in
+L^q(\R^n)$.
+
+For $n=6$, the full cutoff bubble has $q$-norm comparable to $\lambda^2\ell^{2/3}$,
+whereas $\|w\|_q=O(\lambda^2\ell^{1/2})$. Since $f$ has positive minimum,
+the denominator is bounded below by $c\lambda^4\ell^{4/3}$. The numerator
+is at most $C\lambda^4\ell$, so the quotient is bounded above by
+$C\ell^{-1/3}$. A bubble realizes zero in the limit. This proves the asserted levels for $n\ge6$. In every $n\ge6$ with
+$W\equiv0$ these levels are zero and therefore strictly below $C_f$. A sequence with
+negative quotient cannot raise these levels.
+
+\subsection{Exclusion of mixed limits}
+For use also in low dimensions, suppose the concentration level is finite. The
+inequality $Y<S$ supplies a test with $D>0$. For any sequence with positive quotient
+and $\|u_j\|_p=1$, $E(u_j)<S$, hence a subsequence has weak limit $v$, strong
+convergence in $L^q,L^2$, and a.e. convergence. If $v=0$, use the concentration
+bound. If $v\ne0$, the denominator has positive limit, so the quotient is bounded
+above. Thus $0<C_f<\infty$.
+
+To study a maximizing sequence, write $\theta=\int |v|^p$. By the Br\'ezis--Lieb
+lemma \cite{BL}, energy splitting and the almost sharp inequality,
+\begin{equation}\label{eq:split}
+\limsup D(u_j)\le D(v)+S[1-\theta^{2/p}-(1-\theta)^{2/p}].
+\end{equation}
+When $0<\theta<1$ this is strictly less than $D(v)$, contradicting $D(v)\le
+C_f\|fv\|_q^2$ and convergence of the denominators. When $\theta=1$, equality forces
+$E(u_j-v)\to0$ and $v$ is an extremal. This proves the compactness criterion once
+the levels are known. At equality, a weakly null maximizing sequence is obtained by
+diagonal selection, using a countable dense set of $H^1$ test functions and the
+uniform energy bound for positive quotients.
+
+\section{The cutoff balance above dimension six}\label{sec:cutoff}
+
+In this section $n\ge7$. Consider cutting off a bubble beyond a rescaled radius $T$.
+The loss of gradient accuracy is of order $T^{-(n-2)}$, whereas the saving in the
+squared lower norm is of order $\lambda^4 T^{-b}$ with
+\[
+b=(n-2)q-n=\frac{n(n-6)}{n+2},\qquad
+ d=\frac nq-(n-2)(q-1)=a-b.
+\]
+Thus take $T=\lambda^{-s}$. The balancing identities are
+\begin{equation}\label{eq:balance}
+s=\frac4{n-2-b}=\frac{2(n+2)}{3n-2}<1,\qquad
+ k_0=s(n-2)=4+sb=8-2sd .
+\end{equation}
+In particular $k_0-6=2(n^2-9n+2)/(3n-2)$ is positive exactly for
+$n\ge9$ in this range. The borderline dimensions give
+\[
+\begin{array}{c@{\qquad}cccc}
+\toprule
+ n & 1-s & b & k_0 & r_*\\
+\midrule
+ 7 & 1/19 & 7/9 & 90/19 & 266/185\\
+ 8 & 1/11 & 8/5 & 60/11 & 88/63\\
+ 9 & 3/25 & 27/11 & 154/25 & 18/13\\
+\bottomrule
+\end{array}
+\]
+The identity $k_0=8-2sd$ controls the linear pairing with a
+transverse perturbation on the retained ball.
+
+\subsection{The sharp leading coefficient}
+The norm of a smooth tensor need not be differentiable at its zeros. We obtain a
+smooth lower test by freezing its direction at the center. For $F(x)>0$ take a
+smooth orthonormal frame in the hatted chart, and let $V(z)$ be the contraction of
+$W_{\hat g_x}(z)$ with the constant unit tensor in the direction of $W_{\hat
+g_x}(0)$ in this frame. Then $|V|\le|W_{\hat g_x}|$, $V(0)=F(x)$, with uniform $C^2$
+bounds even for centers nearing the zero set. For $F(x)=0$ take $V=0$. By H\"older,
+for $u=B+w$,
+\[
+\|Fu\|_q\ge
+ \frac{\int_{r<\lambda T} U_\lambda^{q-1} V (u/\rho_x)J\dd z}
+ {(\int_{r<\lambda T} U_\lambda^q J\dd z)^{1-1/q}} .
+\]
+The $B$ contribution differs from $\lambda^2 I^{1/q} F(x)$ by at most
+\[
+C\lambda^2\big[T^{-b}+\lambda^2(1+\textstyle\int_1^T t^{1-b}\dd t)\big].
+\]
+Indeed the linear term averages to zero, and the volume error is bounded by the
+quadratic error. For the $w$ contribution use $L^p$ on $w/\rho_x$ and $L^q$ on
+$U_\lambda^{q-1}$. Scaling gives the bound
+\[
+C\lambda^2\left(1+\int_1^T t^{qd-1}\dd t\right)^{1/q}\|w\|_E
+ \le C\lambda^2 (1+T^{\max(d,0)})\|w\|_E ,
+\]
+since $d=(-n^2+12n-4)/(2(n+2))$ never vanishes at an integer $n\ge7$.
+The pairing may have either sign. For $X=\|Fu\|_q$ and
+$X_0=\lambda^2 I^{1/q} F(x)\ge0$, use $X^2\ge2X_0X-X_0^2$ before
+inserting the lower bound. Young's inequality gives, for any $\eta>0$,
+\begin{equation}\label{eq:dual}
+\|Fu\|_q^2\ge \lambda^4 I^{2/q}F(x)^2-\eta E(w)-C_\eta\lambda^k .
+\end{equation}
+The three errors are bounded up to constants by $\lambda^4 T^{-b}$,
+$\lambda^6(1+\int_1^T t^{1-b}\dd t)$, and $\lambda^8(1+T^{2\max(d,0)})$. For $b<2$
+the extra power in the second error relative to the first is $2(1-s)>0$. For $b>2$
+the integral is bounded. There is no integer $n$ with $b=2$.
+Equation~\eqref{eq:balance} controls the other errors.
+
+If~\eqref{eq:weyl} failed, normalize a violating sequence by $\|u\|_p=1$ and let the
+proposed error coefficient tend to infinity. Then $D(u)>0,\ \|u\|_{r_*}\to0$
+and the sequence is weakly null. Use~\eqref{eq:fit}. Equations~\eqref{eq:coercive},
+\eqref{eq:expansion}, \eqref{eq:residual}, \eqref{eq:dual} with small $\eta$ give
+\begin{equation}\label{eq:upper}
+D(B+w)-A_n\|F(B+w)\|_q^2\le C\lambda^k-c' E(w).
+\end{equation}
+But on the core $r<\lambda$, scaling and $\|w\|_p=o(1)$ give $\|u\|_{r_*}^2\ge
+c\lambda^{2n/r_*-(n-2)}=c\lambda^k$. This contradiction proves~\eqref{eq:weyl}.
+
+The full bubbles at $F(x)>0$ prove sharpness of $A_n$ because
+$\|B\|_r^2=o(\lambda^4)$ for $r<q$, by radial integration.
+
+\subsection{Strictness in dimensions seven and eight}
+In the locally conformally flat case $B_f=0<C_f$ already. Otherwise choose $x$
+maximizing $F^2/f^2$, with $F(x)>0$. Take $T=L\lambda^{-s}$ for a large fixed $L$,
+and replace $\chi$ by $\zeta(r/(\lambda T))$, where $0\le\zeta\le1$, $\zeta=1$ for
+arguments at most one and $\zeta=0$ from two onwards. Call the test $B'$. Then
+\[
+\begin{aligned}
+ D(B')&\ge H_n F(x)^2\lambda^4-C T^{-(n-2)}-o_L(\lambda^{k_0}),\\
+ \|fB'\|_q^2&\le f(x)^2 I^{2/q}\lambda^4-c\lambda^4 T^{-b}+o_L(\lambda^{k_0}).
+ \end{aligned}
+\]
+For the first estimate, the gradient cutoff costs $O(T^{2-n})$, and the critical
+integral costs $O(T^{-n})$. The omitted curvature term is $O(\lambda^4 T^{6-n})$,
+smaller than $\lambda^4T^{-b}$ since $n-6>b$. The errors $\lambda^5$ at seven and
+$\lambda^6\ell$ at eight in~\eqref{eq:expansion} are both
+$o(\lambda^{k_0})$ in their respective dimensions.
+
+For the second, the omitted integral beyond $2T$ is at least $cT^{-b}$ in scaled
+variables. The variable weight and density cost $O(\lambda^2 T^{2-b})=o_L(T^{-b})$
+inside the scaled integral by spherical averaging. The displayed $C,c>0$ are
+independent of $L$. Hence
+\[
+D(B')-B_f\|fB'\|_q^2\ge
+ (c' L^{-b}-C L^{2-n}+o_L(1))\lambda^{k_0}>0
+\]
+for $L$ large, then $\lambda$ small. This proves $C_f>B_f$.
+
+Taking $f=F$ locally near any $F(x)>0$, with multiplier $A_n$ in place of $B_f$,
+gives the same strict lower bound. For $r<r_*$, $\|B'\|_r^2=o(\lambda^{k_0})$.
+Indeed for the fixed cutoff bubble the power is $\min\{n-2,2n/r-(n-2)\}$ with a
+logarithmic factor only at $r=n/(n-2)$, and $k_0<n-2$. This proves sharpness of $r_*$ in these dimensions.
+
+\section{Prescribed concentration from dimension nine on}\label{sec:prescribe}
+For $n\ge9$, the error caused by varying the tail can be absorbed
+at a cost $o(\lambda^6)$. We first retain the full coefficient at
+order six. We then choose the weight so that this coefficient is
+negative at the only possible concentration point.
+
+\subsection{The sixth-order estimate}
+For a smooth positive weight define
+\[
+N_f(x)=I^{2/q} f(x)^2,\quad
+ M_f(x)=N_f(x)\frac{\Delta_0(\hat f^q)(0)}{q f(x)^q(b-2)}.
+\]
+Here $\hat f$ always refers to the chart centered at $x$, including the conformal
+factor. Since $b>2$, Taylor expansion gives
+\[
+\|fB\|_q^2=N_f(x)\lambda^4+M_f(x)\lambda^6+o(\lambda^6).
+\]
+Indeed, writing $J_j(m)=\int_{\R^n}|z|^{2j}(1+|z|^2)^{-m}\dd z$, one has
+\[
+\frac{J_{j+1}(m)}{J_j(m)}
+ =\frac{n+2j}{2m-n-2j-2}
+ \quad \text{if } 2m>n+2j+2 .
+\]
+This follows by integrating the derivative of $r^{n+2j}(1+r^2)^{1-m}$
+on $(0,\infty)$. Thus $\int |z|^2 U^q/I=n/(b-2)$. The linear term averages to zero,
+the quadratic average is $\Delta_0(\hat f^q)(0)r^2/(2n)$, and the weighted second
+moment gives a dominating integrable function after division of the Taylor remainder
+by the squared radius. The same expansion holds on $r<\lambda
+T,\ T=\lambda^{-s}$, since $sb>2$, and the omitted second moment tends to
+zero.
+
+For $\alpha$ in a fixed bounded nonnegative interval and $u=B+w$ as
+in~\eqref{eq:fit}, we have
+\begin{equation}\label{eq:sixth}
+\begin{aligned}
+ D(u)-\alpha\|fu\|_q^2
+ &\le [H_n F(x)^2-\alpha N_f(x)]\lambda^4\\
+ &\quad+[J_0(x)-\alpha M_f(x)]\lambda^6+o(\lambda^6)-c'E(w).
+\end{aligned}
+\end{equation}
+For $w=0$ equality holds up to $o(\lambda^6)$. To prove the inequality, restrict to
+$r<\lambda T$ and support the convex squared weighted norm there by its derivative
+at $B$. With $\Omega=\{r<\lambda T\}$ this derivative is
+\[
+2\|fB\|_{L^q(\Omega)}^{2-q}\int_\Omega f^q B^{q-1}w\dd V.
+\]
+Its absolute value is at most $C\lambda^4(1+T^{\max(d,0)})\|w\|_E$, by the same
+integral as in~\eqref{eq:dual} with bounded weights. Its squared coefficient is
+$O(\lambda^{\min(8,k_0)})=o(\lambda^6)$ by~\eqref{eq:balance}. The dual residual
+in~\eqref{eq:residual} has square $o(\lambda^6)$ too, including dimension nine.
+Use~\eqref{eq:coercive} and Young's inequality. All errors are uniform for weights
+in compact smooth positive families. This estimate is used only with a fixed weight
+or such a family.
+
+\subsection{A weight that forces concentration}
+Fix $o$ with $F(o)>0$. Choose a smooth function $\psi\ge0$, positive off $o$, equal
+to squared coordinate distance near $o$. Set
+\begin{equation}\label{eq:weights}
+f_K=(F^2+K\psi)^{1/2},\qquad K>0.
+\end{equation}
+These weights are smooth even at the zeros of $W$. All have $B_{f_K}=A_n$, uniquely
+at $o$. In one fixed chart family near $o$, $J_0(o)-A_n M_{f_K}(o)$ tends to
+$-\infty$ as $K\to\infty$.
+
+In fact the coefficient of $K$ in $\Delta_0(\hat f_K^q)(0)$ is
+$(q/2)F(o)^{q-2}\Delta_0\psi(0)>0$, since $\psi(o)=d\psi(o)=0$. Fix $K_0$ so large
+that $J_0-A_nM_{f_{K_0}}$ is strictly negative on a neighborhood of $o$.
+
+We claim that for every sufficiently large $K$ the inequality $D(u)<A_n\|f_Ku\|_q^2$
+holds for every nonzero $u$. Otherwise take $K_j\to\infty$ and normalized
+counterexamples. Their energies are bounded above by $S$, and
+$\|\sqrt{\psi}\,u_j\|_q=O(K_j^{-1/2})$. Thus the weak limit vanishes.
+
+By monotonicity in $K$, for the \emph{fixed} weight $f_{K_0}$ the quotients are at
+least $A_n$. Section~\ref{sec:bubble} forces the concentration point to be $o$. Near
+it the first coefficient in~\eqref{eq:sixth} with $\alpha=A_n,\ f=f_{K_0}$ is
+nonpositive, and the second is bounded above by a strictly negative number. This
+contradicts the counterexamples. The argument uses no uniform Taylor estimate as
+$K_j$ diverges.
+
+On the other hand bubbles at $o$ approach $A_n$, proving equality and nonattainment.
+Passing to $f_K g$ yields the required unweighted representatives.
+
+\subsection{A positive second remainder}
+Fix one sufficiently large $K$, write $f=f_K$, and suppose the asserted lower bound
+in Theorem~\ref{thm:rate} fails. There are then nonzero tests with
+\[
+C_f\|fu\|_q^2-D(u)=o(\|u\|_{r_*}^2),\qquad r_*=\frac{2n}{n+4}.
+\]
+Normalize by $\|u\|_p=1$. The left hand side then tends to zero since the lower
+norms are bounded. Thus the sequence is minimizing at $\alpha=C_f$ and bounded in
+$H^1$. The splitting bound $S\theta^{2/p}+S(1-\theta)^{2/p}$, with $\theta$ as
+in~\eqref{eq:split}, excludes a mixed limit. A nonzero weak limit would attain the
+infimum. Hence there is a single bubble as in~\eqref{eq:fit}.
+
+In~\eqref{eq:sixth} the leading coefficient is $-H_n K\psi(x)$. If $x$ tends to $o$
+the sixth-order coefficient is strictly negative, and at every other limiting center
+the fourth-order coefficient is strictly negative. Along either subsequence the left
+hand side of the claimed lower bound is at least $c_1(\lambda^6+E(w))$ after
+fitting. This controls $\|B+w\|_{r_*}^2$ since $r_*>n/(n-2)$ and
+$\|B\|_{r_*}^2=O(\lambda^6)$. This contradiction proves the inequality.
+
+At the center $o$, a full bubble has gap asymptotic to a positive multiple of
+$\lambda^6$ by~\eqref{eq:sixth}, whereas for $r_*<r\le p$ its squared $L^r$ norm has
+order $\lambda^{2n/r-(n-2)}$ with strictly smaller exponent. This also rules out
+larger $r$ by H\"older on finite volume, even on smooth tests.
+
+\subsection{The variational criterion and coexistence}
+Continue to assume $n\ge9$ and $W_g\not\equiv0$. The test $D(v)>A_n\|Fv\|_q^2$ is
+conformally invariant with the transformation of $v$ in Section~\ref{sec:intro},
+because $|W_{fg}|_{fg}=f^{-1}F$. Necessity follows from $B_f\|fu\|_q^2\ge
+A_n\|Fu\|_q^2$ and the strict compactness criterion.
+
+Conversely, assume this strict inequality holds for some $v$. By smooth
+approximation and strictness, take $v$ smooth. For any chosen $o$ as above we can
+make it vanish on a small ball about $o$ while retaining strictness. Multiplying by
+a cutoff zero for $r<\delta$ and one for $r>2\delta$, with derivative $O(1/\delta)$,
+costs $O(\delta^{n-2})$ in squared $H^1$ distance.
+
+Choose $K_1>K_0$ with nonattainment as above. Choose a smooth positive $f_-$ equal
+to $f_{K_0}$ close to $o$, strictly greater than $F$ off $o$, at most $f_{K_1}$, and
+so close to $F$ on the support of $v$ that $D(v)>A_n\|f_-v\|_q^2$. For example
+interpolate by a cutoff between $f_{K_0}$ and $(F^2+\epsilon^2)^{1/2}$ outside a
+fixed smaller neighborhood of $o$, taking $\epsilon$ small.
+
+Interpolate linearly from $f_-$ to $f_{K_1}$ with parameter $t\in[0,1]$. The
+concentration level is always $A_n$. The suprema are nonincreasing and continuous by
+the uniform multiplicative comparison of nearby weights on the set $D>0$. At the
+first $t_*$ with $C_{f_{t_*}}=A_n$, take normalized extremals for $t_j\uparrow t_*$
+from the strict side. They maximize asymptotically for $f_{t_*}$.
+
+If weakly null, their ratios for $f_-$ are at least $A_n$ and they must concentrate
+at $o$, impossible by~\eqref{eq:sixth} for $f_-$ there.
+
+By~\eqref{eq:split} an extremal exists at $t_*$. In particular $t_*<1$. This gives
+all three behaviors within the class. The argument requires a point with $F(o)>0$ as
+well as the strict test.
+
+\paragraph{Examples satisfying the criterion.} Start with the product of a round
+$S^{n-1}$ and a circle of sufficiently short length. It is locally conformally flat,
+as is seen by writing the Euclidean metric in logarithmic polar coordinates. For the
+constant function, shortness of the circle gives
+\[
+ \frac{E(1)}{\|1\|_p^2}=\cc_n(n-1)(n-2)\vol(M)^{2/n}<S.
+\]
+A cutoff making it vanish on a ball about $o$ costs $O(\delta^{n-2})$ in gradient energy for
+ball radius $\delta$. Fix such a test $v$ with $D(v)>0$.
+
+Inside that ball make a small smooth perturbation creating $W(o)\ne0$, for instance
+the quadratic normal-coordinate perturbation described in Section~\ref{sec:jet} with
+small amplitude. Positive scalar curvature persists, and $F=0$ on the support of
+$v$. Thus $D(v)>A_n\|Fv\|_q^2=0$.
+
+\subsection{Minimizers and the rate of concentration}
+We now prove Theorem~\ref{thm:rate}. We return to arbitrary dimension $n\ge3$,
+using the finiteness in Theorem~\ref{thm:mass} when $n\le5$. By~\eqref{eq:problem}
+and a bubble test, $I_f(\alpha)\le S$, with strict inequality precisely when
+$\alpha<C_f$. For $\alpha\ge0$ the infimum is positive. Below $S$, a minimizing
+sequence has bounded energy. The splitting used in~\eqref{eq:split} bounds its
+limiting objective from below by $I_f(\alpha)\theta^{2/p}+S(1-\theta)^{2/p}$. Here
+$0<I_f(\alpha)<S$ and $2/p<1$. This forces $\theta=1$ and strong convergence.
+
+Take the absolute value and vary over all real $H^1$ functions to
+obtain~\eqref{eq:pde} weakly, using $q>1$. No strict positivity of solutions of the
+sublinear equation is assumed. At $C_f$ the minimizers are precisely the normalized
+extremals, and above $C_f$ there is no minimizer.
+
+Let $\alpha\uparrow C_f$ from below and let $u_\alpha$ be minimizers. Their ratios
+lie in $(\alpha,C_f]$. If $v$ is a normalized extremal, then
+\[
+(C_f-\alpha)\|fv\|_q^2\le S-I_f(\alpha)
+ \le (C_f-\alpha)\|fu_\alpha\|_q^2.
+\]
+This excludes concentration because the weighted norm on the right would tend to
+zero. If there is no extremal at $C_f$, \eqref{eq:split} instead forces
+concentration.
+
+For~\eqref{eq:weights} take $K$ sufficiently large as above, and abbreviate
+\[
+\epsilon=C_f-\alpha,\quad N=N_f(o),\quad
+ J_*=J_0(o)-C_f M_f(o)<0 .
+\]
+For the scales in~\eqref{eq:fit} the exact laws are
+\begin{equation}\label{eq:rate}
+\frac{\lambda^2}{\epsilon}\longrightarrow -\frac{2N}{3J_*},
+ \qquad
+ \frac{S-I_f(\alpha)}{\epsilon^3}\longrightarrow
+ \frac{4N^3}{27P J_*^2}.
+\end{equation}
+Indeed all concentration centers converge to $o$. In~\eqref{eq:sixth} the first
+bracket is bounded by $\epsilon N_f(x)$ and the second tends to $J_*$. The left hand
+side is positive, so $\lambda^2=O(\epsilon)$. With the amplitude convention
+of~\eqref{eq:fit}, divide by $\|B+w\|_p^2=P+o(1)$ to recover the normalized gap.
+Writing $z=\lambda^2/\epsilon$, we have
+\[
+0<\frac{S-I_f(\alpha)}{\epsilon^3}
+ \le \frac{Nz^2+J_*z^3}{P}+o(1).
+\]
+A full bubble centered at $o$ with $\lambda^2=\epsilon z$ realizes the matching
+lower bound for every fixed $z>0$. The unique maximum over $z\ge0$ is at
+$z=-2N/(3J_*)$. Every limiting value of the bounded scale ratio must realize it,
+giving both limits in~\eqref{eq:rate}.
+
+These scales use the original $g$ coordinates in~\eqref{eq:weights}. For the
+representative $fg$ measured in its own orthonormal coordinates multiply the
+limiting scale by $\sqrt{f(o)}$, since lengths to first order change by that factor.
+
+\section{Sharpness of the error exponent above eight}\label{sec:jet}
+
+For $n\ge9$, to rule out a smaller exponent in~\eqref{eq:weyl} we seek a metric
+for which the coefficient of $\lambda^6$ in $D(B)-A_n\|FB\|_q^2$
+is positive. Varying the fourth jet of the metric changes both the
+scalar curvature in the energy and the Weyl tensor inside the lower
+norm. The two changes have opposite effects.
+
+In a Euclidean coordinate ball take a nonzero algebraic Weyl tensor $C$. For example
+use diagonal sectional components
+$C_{1212}=C_{3434}=1,\ C_{1313}=C_{2424}=-1$, extended by curvature symmetries
+with other independent components zero. Set
+\[
+H_{ij}=C_{ikjl}z_k z_l,\qquad
+ h=\tau(1+\beta r^2)H,\qquad g=\exp h
+\]
+with the exponential of the symmetric matrix, $\tau\ne0$. Multiply $h$ by a smooth
+radial cutoff away from the origin. The curvature symmetries give
+$Hz=0,\ \operatorname{tr}H=0,\ \partial_i H_{ij}=0,\ \Delta_0
+H=0$, and $h$ is trace-free and divergence-free. The coordinates are normal with
+$J=1$, since $g z=z$ gives the radial Gauss lemma and straight unit-speed radial
+geodesics. The Weyl tensor at zero is nonzero. For instance the quadratic jet is the
+usual normal-coordinate term $-R_{ikjl}z_k z_l/3$ up to curvature sign, so its
+curvature is $\pm3\tau C$.
+
+Such a ball may be inserted into a closed positive Yamabe manifold while keeping
+positive Yamabe type. Start for instance with a round sphere, make its metric
+Euclidean on a ball by smooth conformal rescaling using stereographic coordinates,
+and then use small $|\tau|$ for fixed $\beta$. Strict positivity of the energy
+persists by continuity of the form in $C^2$. At the center $F>0$, so the positive
+leading term of~\eqref{eq:expansion} gives $Y<S$ directly.
+
+\paragraph{Scalar curvature.} To quadratic order in $h$ the scalar curvature here is
+$-|\partial h|^2/4$. Indeed for unit determinant,
+\[
+R=-\partial_i\partial_j g^{ij}
+       -(\partial_k g^{ij})\Gamma^k_{ij}
+       -g^{ij}\Gamma^k_{j\ell}\Gamma^\ell_{ik}.
+\]
+With $X=\partial_j h_{i\ell}\partial_i h_{j\ell}$ and $Z=|\partial h|^2$, the three
+quadratic terms are $-X/2,\ X-Z/2,\ Z/4-X/2$, respectively, by
+$g^{-1}=1-h+h^2/2+\cdots$ and the linear Christoffel formula. Indeed
+$\partial_i\partial_j(h_{i\ell}h_{\ell j})=X$ by the divergence condition, and
+contracting
+$2\Gamma^k_{ij}=\partial_i h_{kj}+\partial_j h_{ki}-\partial_k h_{ij}$
+at first order gives $2X-Z$ for $\partial_k h_{ij}(2\Gamma^k_{ij})$
+and for $\sum_{j,k,\ell}(2\Gamma^k_{j\ell})(2\Gamma^\ell_{jk})$. The linear scalar
+term vanishes. The cubic and higher terms contributing at degree four in $z$ depend
+only on $\tau H$, since scalar curvature contains two derivatives in total. In
+particular they are independent of $\beta$.
+
+Use a bar for angular average at radius $r$. From $\Delta_0|H|^2=2|\partial H|^2$
+and homogeneity,
+$\overline{|\partial H|^2}=2(n+2)r^{-2}\overline{|H|^2}$. Also
+$\partial H\cdot\partial(r^2H)=r^2|\partial H|^2+4|H|^2$.
+Thus the part of the averaged scalar-curvature term linear in $\beta$ is the leading
+quadratic-in-$z$ term multiplied by $2\beta r^2(n+4)/(n+2)$.
+
+\paragraph{Weyl curvature.} The linearization of the Weyl tensor at the flat metric
+is a constant-coefficient operator of order two with no lower terms. At degree two
+in $z$ its $\beta$-dependence comes only from that linearization on $\tau\beta
+r^2H$. Since this operator commutes with $\Delta_0$ and $\Delta_0(r^2H)=2(n+4)H$,
+the averaged $\beta$-dependent degree-two term of the Weyl tensor is $\beta
+r^2(n+4)W(0)/n$. Raising indices or changing to an orthonormal frame adds no
+$\beta$-dependence in that degree. The first derivatives vanish by evenness.
+Consequently for the average of $|W|^q$ the relative degree-two contribution is
+$q\beta r^2(n+4)/n$.
+
+\paragraph{The sign of the difference.} Compute $D(B)-A_n\|F B\|_q^2$ for a bubble
+centered at zero in this metric. Its $\lambda^4$ term vanishes. Dividing the
+$\lambda^6$ coefficient by $H_n F(0)^2$ gives an affine function of $\beta$ with
+slope
+\begin{equation}\label{eq:slope}
+2(n+4)\left(\frac1{n-8}-\frac1{b-2}\right)<0.
+\end{equation}
+Indeed the two contributions to the slope are
+\[
+\frac{2(n+4)}{n+2}\frac{\int r^4U^2}{\int r^2U^2}
+ \quad\text{and}\quad
+ -\frac{2(n+4)}{n}\frac{\int r^2 U^q}{\int U^q}.
+\]
+The moment ratios are $(n+2)/(n-8)$ and $n/(b-2)$ by Section~\ref{sec:prescribe}.
+Also $b-2>0$ and $n-8-(b-2)=2(n-6)/(n+2)>0$.
+
+To make the order of choices explicit, the $\beta$-independent scalar term at degree
+four is $O(|\tau|^3)$, and the $\beta$-independent degree-two variation of $W$ in an
+orthonormal frame is $O(\tau^2)$. After division the intercept is $O(|\tau|)$. Thus
+take $\beta=-1$ and then sufficiently small $|\tau|>0$. The coefficient is strictly
+positive. For $r<2n/(n+4)$ the squared lower norm is $o(\lambda^6)$, by the same
+radial integral as in Section~\ref{sec:cutoff}. This proves the remaining sharpness
+assertion in~\eqref{eq:weyl}.
+
+\section{The Lorentz estimate in dimension six}\label{sec:six}
+
+In dimension six the curvature integral has a logarithmic divergence. The
+squared Lebesgue norm $\|FB\|_{3/2}^2$ has the larger logarithmic
+power $4/3$ at a point where $F>0$. The rearrangement functional
+in~\eqref{eq:lorentz} gives exactly one power of the logarithm. To retain its
+coefficient for a perturbed bubble, we test against a truncated
+radial function.
+For brevity write $v=v_6$. In a conformal normal chart let
+$\phi_\lambda=(\lambda^2+r^2)^{-1}\mathbf{1}_{\{r<r_0\}}$ with fixed $r_0$ inside
+$\{\chi=1\}$. With the \emph{original} volume the measure of a coordinate ball is $v
+r^6(1+O(r^2))$, since $\rho_x=1+O(r^2)$. Direct rearrangement gives
+\[
+\begin{aligned}
+ \int_0^{\vol(M)} t^{-1/3}(\phi_\lambda^*)^2\dd t
+     &=6v^{2/3}\ell+O(1),\\
+ \int FB\,\phi_\lambda\dd V&=6v F(x)\lambda^2\ell+O(\lambda^2).
+ \end{aligned}
+\]
+For the first equality substitute $t=\vol_g(B_r^{\mathrm{coord}})$, whose derivative
+is $6vr^5(1+O(r^2))$. The resulting radial integral is
+$6v^{2/3}\int_0^{r_0}r^3(\lambda^2+r^2)^{-2}\dd r$ up to bounded error. In the
+second, $F(z)=F(x)+O(r)$ suffices. Moreover $\|\phi_\lambda\|_{3/2}$ is bounded
+uniformly, so $w$ changes the pairing by at most $C\|w\|_E$.
+
+Hardy--Littlewood rearrangement and weighted Cauchy--Schwarz imply
+\[
+\mathcal L(Fu)^2\ \ge\
+ 2t_0\int Fu\,\phi_\lambda\dd V
+ -t_0^2\int_0^{\vol(M)} t^{-1/3}(\phi_\lambda^*)^2\dd t
+\]
+for $t_0\ge0$. Taking $t_0=v^{1/3}F(x)\lambda^2$ gives
+\[
+\mathcal L(Fu)^2\ge
+ 6v^{4/3}F(x)^2\lambda^4\ell-C\lambda^4-C\lambda^2\|w\|_E .
+\]
+The leading term times $\cc_6/(72v^{1/3})$ matches~\eqref{eq:expansion}.
+If~\eqref{eq:lorentz} failed, the normalized counterexamples would converge weakly
+to zero as for~\eqref{eq:weyl}. Equations~\eqref{eq:coercive}
+and~\eqref{eq:residual} and the last estimate bound the excess by
+$C\lambda^4-c'E(w)$.
+
+Positivity forces $\|w\|_E\le C\lambda^2$. On $r<R$ inside the cutoff, $\int B\dd
+V\ge cR^2\lambda^2$ for $\lambda<R/2$ by integration on the outer half annulus,
+while $\int |w|\dd V\le C R^4\lambda^2$ by H\"older. A fixed sufficiently small $R$
+gives $\|u\|_1^2\ge c_R\lambda^4$, the required contradiction.
+
+For sharpness take $F(x)>0$ and support the cutoff inside a ball where $F\rho_x\le
+F(x)+\eta$. Majorize $FB$ there by $(F(x)+\eta)\lambda^2(\lambda^2+r^2)^{-2}$ and
+zero outside. The same substitution gives a squared rearrangement functional at most
+$(F(x)+\eta)^2(6v^{4/3}\lambda^4\ell+O_\eta(\lambda^4))$.
+The squared $L^1$ term is $O_\eta(\lambda^4)$. Send $\lambda\to0$, then $\eta\to0$
+in~\eqref{eq:expansion}. This proves~\eqref{eq:lorentz} and finishes
+Theorem~\ref{thm:weyl}.
+
+\section{The optimal Green function correction}\label{sec:mass}
+The \emph{mass range} consists of all metrics under consideration in
+dimensions three through five and the locally conformally flat metrics
+in every dimension $n\ge3$. In the latter case use the flat
+local representatives of Section~\ref{sec:fit}. At a fixed distance from its center,
+$B_{\lambda,x}$ has order $\lambda^a$. Adding $\lambda^a z$ with $z$
+fixed in $H^1$ changes the energy deficit at order $\lambda^{n-2}$,
+the very order at which the regular part of the Green function enters.
+Thus the denominator and the finite part of the energy have to be
+optimized together.
+
+Put $\omega=(n-2)|S^{n-1}|$. With the inverse of $L$ in the original
+metric, set
+\begin{equation}\label{eq:green}
+\begin{gathered}
+ LG_x=\omega\delta_x,\qquad h_x=\rho_x\chi r^{2-n},
+ \qquad P_x=Lh_x-\omega\delta_x,\\
+ H_x=G_x-h_x,\qquad m_x=H_x(x).
+ \end{gathered}
+\end{equation}
+In the hatted metric $G_x/\rho_x=r^{2-n}+m_x+o(1)$. The source
+factor is the Euclidean flux $-\int_{\partial B_r}\partial_r r^{2-n}\dd S
+=\omega$. For a unit source write $G_x^\delta=G_x/\omega$ and
+$m_x^\delta=m_x/\omega$. We return to this conversion in
+Section~\ref{sec:unit}.
+
+Let $T(u)=\|fu\|_\sigma$ for smooth $f>0$ and $1\le\sigma<n/(n-2)$.
+We also allow
+\[
+ T(u)=\sup_{\xi\in\mathcal K}\int_M \xi |u|\dd V
+\]
+for a nonempty compact family $\mathcal K\subset C^0(M)$ of strictly
+positive functions. In the
+second case set $\sigma=1$. In both cases $T$ is equivalent to the $L^\sigma$ norm.
+Define
+\begin{equation}\label{eq:mass}
+\mathfrak m_T=\sup_{\substack{x\in M\\v\in H^1(M)}}
+ \frac{\omega m_x-E(v)}{T(G_x+v)^2}.
+\end{equation}
+Every denominator is positive, since $G_x\notin H^1$. This expression optimizes over
+the nonsingular part of the concentrating profile. The choice $v=0$ accounts only
+for the unperturbed Green profile.
+
+\begin{theorem}[Mass formula]\label{thm:mass}
+The concentration level of $D/T^2$ equals the finite number~\eqref{eq:mass}.
+Equivalently, for every $\epsilon>0$ there is $\delta>0$ such that
+\begin{equation}\label{eq:slack}
+S\|u\|_p^2\le E(u)+(\mathfrak m_T+\epsilon)T(u)^2
+ \quad\text{if }T(u)\le\delta\|u\|_p .
+\end{equation}
+No coefficient strictly smaller than $\mathfrak m_T$ works for any $\delta>0$. If
+$\mathfrak m_T>0$, the supremum in~\eqref{eq:mass} is attained. The global supremum
+of $D/T^2$ is finite and positive, and compactness is equivalent to its being
+strictly greater than $\mathfrak m_T$. For $3\le n\le5$ and $T(u)=\|fu\|_q$ the
+global supremum is strictly above $\mathfrak m_T$. For locally conformally flat
+metrics the same strict inequality holds for the $L^1$-type functionals in the
+second case.
+\end{theorem}
+
+We prove the theorem in three steps. We first compute the finite part
+for a fixed outer correction. We then bound all weakly null sequences,
+including those with a larger transverse error. Finally we show that the
+regularized singularity gives strict improvement in the stated cases.
+
+\subsection{The finite part of the energy}
+
+Suppress $x$ where possible and put $t=\lambda^a,\ h_\lambda=B/t$. Near zero
+$P_x$ in hatted variables is $O(r^{4-n})+O(r^{N-n})$, by~\eqref{eq:normal} and the
+radial Laplacian, and vanishes there in flat charts. More explicitly, $P_x$ on the
+original manifold is the corresponding hatted expression times $\rho_x^{p-1}$. The
+delta coefficient is unchanged since $\rho_x(x)=1$. Thus $P_x\in L^l$ for some
+$l>n/2$ and in $L^q$, continuously in the center. For example, in dimension five one
+may take $5/2<l<5$. This follows by truncating on small balls, where the power
+estimates give uniformly small norms, then using smooth dependence off the diagonal.
+
+The equation $LH_x=-P_x$ has a unique $H^1$ solution by coercivity, continuous in
+the center in $W^{2,l}$ by elliptic estimates, hence also in $C^0$. This constructs
+the Green function in~\eqref{eq:green} by uniqueness of the distributional inverse.
+In particular $G_x$ varies continuously in $L^\sigma$ by the same truncation
+argument.
+
+The number $m_x$ is independent of the outer cutoff. In fact the construction fixes
+a single smoothly varying finite jet by specifying the zero- and first-order data at
+every center, then solving the normal-coordinate equations successively. One can use
+a global smooth family of conformal factors by multiplying the prescribed
+logarithmic jet in the original exponential coordinates by a common radial cutoff
+inside the injectivity radius. In the flat case the normalized Euclidean kernels
+agree under changes of flattening. Indeed, the transformation law for the Newton
+kernel follows directly for similarities and inversion and hence for the local
+M\"obius transition maps.
+
+In the following estimates let
+\[
+e(\lambda)=
+ \begin{cases}
+ \lambda^2&\text{in flat charts or in } n=3,\\
+ \lambda^2(1+\ell)& n=4\text{ otherwise},\\
+ \lambda & n=5\text{ otherwise}.
+ \end{cases}
+\]
+We claim
+\begin{equation}\label{eq:finite}
+\|R_B/t-P_x\|_q=O(\lambda^2),\qquad
+ D(B)/t^2=-\int P_x h_x\dd V+O(e(\lambda)).
+\end{equation}
+For the first estimate, in the hatted chart subtract the Euclidean equation from
+$L_{\hat g}(\chi U_\lambda)$. Dividing by $t$, replacing
+$h^0_\lambda=\chi(\lambda^2+r^2)^{-a}$ by $h^0=\chi r^{2-n}$ in the cutoff terms
+costs $O(\lambda^2)$ away from zero. The nonlinear cutoff mismatch there costs
+$O(t^{p-2})=O(\lambda^2)$. The coefficient difference
+$S\|B\|_p^{2-p}-n(n-2)=O(\lambda^n)$, multiplied by $U_\lambda^{p-1}/t$, has $L^q$
+norm $O(\lambda^{n-a})$.
+
+On the inner ball the remaining differences in the potential and volume derivative
+terms are bounded by
+\[
+C(r^{4-n}+r^{N-n})\min(1,\lambda^2/r^2).
+\]
+This bound follows by differentiation of the explicit radial functions and
+$R=O(r^2)$, $\partial_r\log J=O(r^{N-1})$. The bound is $O(\lambda^2)$ in $L^q$
+since $(n-2)q<n$ in dimensions three through five. Both inner terms vanish in flat
+charts.
+
+For the second estimate use $D(B)=-\langle R_B,B\rangle$. The coefficient mismatch
+paired after division by $t^2$ costs $O(\lambda^{n-2a})=O(\lambda^2)$, and all
+cutoff errors cost $O(\lambda^2)$. In the inner potential term the product
+difference is bounded in integral by
+\[
+C\int_0^{r_0} r^{5-n}\min(1,\lambda^2/r^2)\dd r .
+\]
+This gives the three errors displayed above. The volume derivative error has a
+higher power of $r$, and in flat charts neither is present. This
+proves~\eqref{eq:finite}.
+
+The Green representation, or self-adjointness applied first to smooth approximations
+of $P_x$ in $L^l$, gives
+\begin{equation}\label{eq:greenid}
+\omega m_x=-\int G_xP_x\dd V=-\int h_xP_x\dd V+E(H_x).
+\end{equation}
+Approximation is legitimate since $G_x\in L^{l'}$ and evaluation is continuous on
+$W^{2,l}$. For fixed $z\in H^1$,
+\begin{equation}\label{eq:recovery}
+\frac{D(B+tz)}{t^2}\longrightarrow
+ -\int P_x h_x-2\int P_x z-E(z)
+ =\omega m_x-E(z-H_x).
+\end{equation}
+Indeed in the second variation the bubble potential against $z^2$ vanishes by
+H\"older, absolute continuity of $\int |z|^p$ near the center, and decay off it. The
+rank-one term vanishes by the same argument.
+
+For strictness we need a rate in one direction. The supporting inequality for the
+convex function $\|\cdot\|_p^2$ gives
+$D(B+tz)\ge D(B)-2t\langle R_B,z\rangle-t^2E(z)$.
+By~\eqref{eq:finite} and~\eqref{eq:greenid},
+\begin{equation}\label{eq:onesided}
+\frac{D(B+tz)}{t^2}\ge \omega m_x-E(z-H_x)
+                  -C e(\lambda)-C\lambda^2\|z\|_E .
+\end{equation}
+
+\subsection{The upper bound for arbitrary concentrating sequences}
+
+The expression~\eqref{eq:mass} is finite. For a positive numerator
+$E(v)\le\omega\max m_x$, and the denominator is bounded away from zero on every
+bounded $H^1$ ball in $v$, uniformly in $x$. Otherwise use compactness in $L^\sigma$
+and continuity of $G_x$ to get $v=-G_x\in H^1$, impossible. If the supremum is
+positive the same argument and weak lower semicontinuity give a maximizing pair. The
+choice $z=H_x+v$ in~\eqref{eq:recovery}, together with $h_\lambda\to h_x$ in
+$L^\sigma$, realizes every ratio in~\eqref{eq:mass} as a concentration limit, after
+normalizing in $L^p$.
+
+For the reverse inequality it suffices to consider normalized weakly null sequences
+with ratios bounded below by a finite constant. Since $T(u)\to0$,
+Lemma~\ref{thm:fit} applies. Pass to a converging sequence of centers $x_j\to x$ in
+one chart family. Write $w=w_j,\ t=\lambda_j^a$ after the fit.
+
+If $\|w\|_E=O(t)$, pass to $w/t\rightharpoonup z$. Then $T(u)/t\to T(h_x+z)>0$. The
+second-order expansion, dropping the nonpositive rank-one term and
+using~\eqref{eq:weak}, \eqref{eq:finite}, \eqref{eq:greenid}, gives
+\[
+\limsup D(u)/t^2\le\omega m_x-E(z-H_x).
+\]
+This bounds the quotient by~\eqref{eq:mass}.
+
+If $\|w\|_E/t\to\infty$, put $\tau_j=\|w\|_E$ and pass to $w/\tau_j\rightharpoonup
+z$. By~\eqref{eq:coercive} and~\eqref{eq:finite}, $D(u)/\tau_j^2\le-c+o(1)$. Thus
+$T(u)/\tau_j\to T(z)>0$ since the ratios are bounded below. The same expansion
+and~\eqref{eq:weak} now give $\limsup D(u)/\tau_j^2\le-E(z)$. The ratio
+$-E(z)/T(z)^2$ is itself a limit in~\eqref{eq:mass} by taking $v=s z$ with
+$s\to\infty$. These two cases after subselection exhaust the possibilities.
+
+This proves the formula. A violating sequence for~\eqref{eq:slack} with
+$\delta\downarrow0$ and $\|u\|_p=1$ would have bounded energy and weak limit zero,
+contradicting the formula. Recovery by~\eqref{eq:recovery} proves sharpness. The
+proof of~\eqref{eq:split} still applies since $T$ is continuous under strong
+$L^\sigma$ convergence.
+
+\subsection{Strict gain from regularizing the singularity}
+
+It suffices to treat $\mathfrak m_T>0$, since the global supremum is positive. Fix
+an optimizing pair $(x,v)$, let $z=H_x+v$, and set $A=\mathfrak m_T$.
+By~\eqref{eq:mass}, $E(\tilde v)+A T(G_x+\tilde v)^2\ge\omega m_x$ for every $\tilde
+v$, with equality at $v$. Thus $v$ minimizes
+$E(v)+A T(G_x+v)^2$
+over $H^1$. In the $q$-norm case this yields
+\[
+Lv=-A\|f(G_x+v)\|_q^{2-q} f^q |G_x+v|^{q-2}(G_x+v).
+\]
+In $3\le n\le5$, $(n-2)(q-1)<2$ and $v\in L^p$, so the right hand side belongs to
+some $L^l$ with $l>n/2$. Here $|v|^{q-1}\in L^{p/(q-1)}$,
+and the singular part is $O(r^{-(n-2)(q-1)})$. Elliptic regularity
+therefore gives boundedness of $z$.
+
+For an $L^1$-type $T$, varying in both signs gives
+$|E(v,\phi)|\le A T(G_x+v)T(\phi)\le C\|\phi\|_1$.
+Duality and elliptic regularity again give boundedness of $z$.
+
+In a sufficiently small ball and for all sufficiently small $\lambda$, both $h_x+z$
+and $h_\lambda+z$ are positive, and their difference is $h_x-h_\lambda\ge0$.
+Conformal factors are bounded above and below there.
+
+In the $q$-norm case the annulus $\lambda<r<2\lambda$ alone saves at least
+$c\lambda^{n-(n-2)q}$ in the $q$th power of the norm, since after multiplication by
+$\lambda^{n-2}$ the two singular terms are separated uniformly there. Outside the
+small ball the error is $O(\lambda^2)$ in the $q$th power of the norm. The two norms tend to
+the same positive number. Thus
+\[
+T(h_x+z)^2-T(h_\lambda+z)^2\ge c\lambda^{n-(n-2)q}.
+\]
+The exponents for $3,4,5$ are $9/5,4/3,5/7$, respectively. In every case
+$e(\lambda)=o(\lambda^{n-(n-2)q})$. Hence~\eqref{eq:onesided} gives $D(B+tz)> A
+T(B+tz)^2$ for small $\lambda$. This proves strictness and completes
+Theorems~\ref{thm:compact} and~\ref{thm:rate} in the remaining dimensions.
+
+In flat charts for $L^1$-type $T$, all weights in the compact family have a common
+positive lower bound. On $2\lambda<r<r_0$ inside the small ball, $h_x-h_\lambda\ge
+c\lambda^2 r^{-n}$ by the mean value theorem. Each weighted integral of the absolute
+value therefore drops by at least $c\lambda^2\ell-O(\lambda^2)$, uniformly in the
+weight. Taking suprema and then squares preserves a gain of order $\lambda^2\ell$,
+dominating the $O(\lambda^2)$ in~\eqref{eq:onesided}. This proves the last assertion
+of Theorem~\ref{thm:mass}. \qed
+
+\section{The transition in the Yamabe stability exponent}\label{sec:stability}
+Here and below the stability quotient is taken over nonnegative functions.
+We first express the distance in terms of a lower norm of the type
+treated in Section~\ref{sec:mass}. This allows for multiple minimizing rays.
+
+\subsection{Projection onto the cone}
+
+Let $\mathcal O_1$ consist of the nonnegative $L^p$-unit minimizers of $Y$, and let
+$\mathcal O=\{s h:s>0,\ h\in\mathcal O_1\}$. The set $\mathcal O_1$ is compact
+in $C^0$ and its members are strictly positive.
+
+The splitting in Section~\ref{sec:prescribe} at $\alpha=0$ gives compactness in
+$H^1$, since $Y<S$. Each minimizer satisfies $Lh=Yh^{p-1}$. For the regularity step,
+strong $L^p$ convergence gives uniformly small $L^{n/2}$ tails of $Yh^{p-2}$. Test
+the equation with $h\min(h,L)^{2k-2}$ for fixed $k\ge1$. The chain rule and the
+Sobolev inequality give
+\[
+\|h\min(h,L)^{k-1}\|_p^2
+ \le C_k\int_M(1+Yh^{p-2})h^2\min(h,L)^{2k-2}\dd V .
+\]
+Absorb the high tail by H\"older and send $L\to\infty$, obtaining
+a uniform $L^{kp}$ bound from a uniform $L^{2k}$ bound.
+Iterating from $2k=p$ gives all fixed finite exponents. Elliptic
+estimates and the strong maximum principle now give compactness in
+$C^0$ and a common positive lower bound.
+
+Define
+\[
+T(u)=\sqrt Y\sup_{h\in\mathcal O_1}\int h^{p-1}|u|\dd V,\qquad
+ t(u)=T(u)^2/E(u),\quad b_0=1-Y/S .
+\]
+For $u\ge0$, $u\ne0$, the closest point on the ray through $h$
+has coefficient $E(u,h)/Y=\int h^{p-1}u\dd V$. Maximizing the
+squared projection over $h$ gives
+\[
+\dist_E(u,\mathcal O)^2=E(u)-T(u)^2.
+\]
+Thus $0<t<1$ off the cone. For $\gamma\ge2$ the quotient of
+\cite[(1.8)]{AKRW} becomes
+\begin{equation}\label{eq:stab}
+\mathcal S_\gamma(u)=\frac{1-Y\|u\|_p^2/E(u)}{(1-t(u))^{\gamma/2}},
+ \qquad c_\gamma=\inf_{\substack{u\ge0,\ u\ne0\\ u\notin\mathcal O}}\mathcal S_\gamma(u).
+\end{equation}
+Sequences in this section are normalized by $E(u)=1$. Weak convergence to zero is
+equivalent to $t\to0$, since $T$ is equivalent to $L^1$ and functions are
+nonnegative. The almost sharp inequality gives $\liminf\mathcal S_\gamma\ge b_0$ as
+$t\to0$, with equality in the limit along single bubbles.
+
+\newpage
+\begin{theorem}[Concentration correction and transition]\label{thm:transition}
+For each fixed $\gamma\ge2$, in the mass range we have
+\begin{equation}\label{eq:correction}
+\liminf_{t\to0}\frac{\mathcal S_\gamma(u)-b_0}{t}
+ =\frac{\gamma b_0}{2}-\frac YS\,\mathfrak m_T .
+\end{equation}
+When $W\not\equiv0$ and $n\ge6$ the lower limit on the left is $-\infty$.
+For nonnegative $u\ne0$ off the cone define
+\begin{equation}\label{eq:powers}
+\begin{gathered}
+ \expon(u)=
+ \frac{2\log\bigl((1-Y\|u\|_p^2/E(u))/b_0\bigr)}{\log(1-t(u))},\\
+ \Gamma=\sup_u\expon(u),\qquad
+ \gamma_{\mathrm{loc}}=\limsup_{t\to1}\expon(u).
+ \end{gathered}
+\end{equation}
+These variational exponents have the following properties.
+\begin{enumerate}
+\item $2\le\gamma_{\mathrm{loc}}<\infty$. One has $\Gamma=\infty$ exactly when
+$n\ge6$ and $W\not\equiv0$. In the other cases $\Gamma<\infty$, with
+\[
+\limsup_{t\to0}\expon(u)=\gamma_{\mathrm{bub}}
+       :=2Y\,\mathfrak m_T/(S-Y).
+\]
+For every locally conformally flat class under consideration
+$\Gamma>\gamma_{\mathrm{bub}}$.
+\item For $2\le\gamma<\Gamma$, $c_\gamma<b_0$. For $\Gamma\le\gamma<\infty$,
+$c_\gamma=b_0$. For $\gamma>\Gamma$, $c_\gamma$ is unattained and every minimizing
+sequence concentrates in a single bubble up to subsequences. In particular a finite
+exponent beyond which only concentration occurs exists exactly in the mass range.
+\item For $2\le\gamma<\gamma_{\mathrm{loc}}$, $c_\gamma=0$. For
+$\gamma_{\mathrm{loc}}<\gamma<\Gamma$, every minimizing sequence is precompact and
+there is an optimizer off the cone. At a finite transition
+$\gamma=\Gamma>\max(\gamma_{\mathrm{loc}},\gamma_{\mathrm{bub}})$ an optimizer and
+concentrating minimizing sequences coexist. In particular this holds when the metric
+is locally conformally flat and $\Gamma>\gamma_{\mathrm{loc}}$.
+\end{enumerate}
+\end{theorem}
+
+The value of the local exponent and attainment at that endpoint
+remain open in general. A zero
+first correction in~\eqref{eq:correction} alone gives no strict inequality in
+dimensions four or five without local conformal flatness.
+
+\subsection{The two endpoints and the compact interval}
+\begin{proof}
+\emph{At concentration.} The numerator in~\eqref{eq:stab} equals
+$b_0-(Y/S)D(u)/E(u)$. Hence
+\begin{equation}\label{eq:exact}
+\mathcal S_\gamma-b_0
+ =(1-t)^{-\gamma/2}
+ \left[b_0(1-(1-t)^{\gamma/2})-\frac YS\,t\frac{D(u)}{T(u)^2}\right].
+\end{equation}
+If $t\to0$ and $D(u)/T(u)^2$ is bounded below then $\|u\|_p^2\ge(1-o(1))/S$, so
+critical normalization preserves weak nullity. Theorem~\ref{thm:mass} bounds $D/T^2$
+from above along this sequence in the mass range. For bounded $D/T^2$,
+\eqref{eq:exact} and Taylor expansion of the logarithms give
+\[
+\frac{\mathcal S_\gamma-b_0}{t}
+   =\frac{\gamma b_0}{2}-\frac{Y}{S}\frac{D}{T^2}+o(1),
+ \qquad
+ \expon(u)=\frac{2Y}{S-Y}\frac{D}{T^2}+o(1).
+\]
+If $D/T^2\to-\infty$, the first expression tends to $+\infty$ by~\eqref{eq:exact}.
+For the limsup it suffices to consider $\expon$ bounded below, which likewise forces
+$D/T^2$ bounded below by exponentiating~\eqref{eq:powers}. Recovery uses absolute
+values in~\eqref{eq:recovery}, followed by energy normalization. This
+proves~\eqref{eq:correction} and the stated value of $\gamma_{\mathrm{bub}}$.
+
+In $n\ge6$ with $F(x)>0$, \eqref{eq:expansion} and $T(B)=O(\lambda^a)$ give
+$D/T^2\to\infty$, with $D/E\to0$. The ratio grows at least as $\ell$ at six and as
+$\lambda^{6-n}$ above six. Equation~\eqref{eq:exact} gives the claimed lower limit
+$-\infty$, and~\eqref{eq:powers} gives $\Gamma=\infty$.
+
+\emph{Near the cone.} For some finite $L$, the estimate of
+Engelstein, Neumayer and Spolaor \cite[Theorem 1.1]{ENS} gives
+\[
+ \frac{E(u)}{\|u\|_p^2}-Y
+ \ge c\left(\frac{\dist_{H^1}(u,\mathcal O)}{\|u\|_{H^1}}\right)^{2L}.
+\]
+One can pass to nonnegative functions by positive approximation.
+On the energy-unit slice, norm equivalence bounds the right side below
+by $c'(1-t)^L$. As $t\to1$, the bound $T(u)\le\sqrt Y\|u\|_p$
+keeps $\|u\|_p$ bounded away from zero. Multiplication by $\|u\|_p^2$
+therefore gives $1-Y\|u\|_p^2\ge c''(1-t)^L$. In particular
+$\gamma_{\mathrm{loc}}\le2L$.
+
+To see the lower bound, fix $h\in\mathcal O_1$ and a smooth $\phi$ with $\int
+h^{p-1}\phi=0$ and $E(\phi)>(p-1)Y\int h^{p-2}\phi^2$. Such a direction exists by
+taking the span of two sufficiently high Laplacian eigenfunctions and imposing the
+one linear condition. Along $h+\epsilon\phi$ the deficit is comparable to
+$\epsilon^2$ by Taylor expansion. The squared distance has the same order.
+The upper bound follows by using $h$ as a competitor, and the lower bound follows because the
+defect $E-Y\|\cdot\|_p^2$ and its first derivative vanish at the closest ray
+projection and the second derivative is bounded on this short segment. Thus
+$\expon(h+\epsilon\phi)\to2$ as $\epsilon\to0$.
+
+On compact subintervals of $0<t<1$, the same power estimate bounds $\expon$ above if
+the deficit is small, since then the critical norm is bounded below. When the
+deficit is bounded below the claim is immediate. This proves finiteness in the mass
+range.
+
+\emph{Separation and attainment.} If $\gamma_{\mathrm{bub}}\ge2$ in the locally
+conformally flat case, Theorem~\ref{thm:mass} gives a test with $D/T^2>\mathfrak
+m_T$. Such a test can be taken nonnegative and off the cone since on the cone
+$D/T^2=(S-Y)/Y\le\mathfrak m_T$. Using
+$1-(1-t)^{\gamma_{\mathrm{bub}}/2}\le\gamma_{\mathrm{bub}} t/2$ in~\eqref{eq:exact}
+gives $c_{\gamma_{\mathrm{bub}}}<b_0$, hence $\Gamma>\gamma_{\mathrm{bub}}$.
+If $\gamma_{\mathrm{bub}}<2$ this follows already
+from the local bound.
+
+For any fixed test,
+\[
+ \mathcal S_\gamma(u)/b_0=(1-t(u))^{(\expon(u)-\gamma)/2}.
+\]
+This and the bubble upper bound prove part (ii), since for $\gamma>\Gamma$ every
+minimizing sequence must have $t\to0$, then $S\|u\|_p^2\to1$ and Lemma~\ref{thm:fit}
+applies. If $\gamma<\gamma_{\mathrm{loc}}$, some sequence with $t\to1$ has
+$\expon(u)\ge\gamma+\epsilon$ for a fixed $\epsilon>0$, so $c_\gamma=0$.
+If $\gamma>\gamma_{\mathrm{loc}}$, the reverse separation
+$\expon(u)\le\gamma-\epsilon$ holds near $t=1$, and the quotient diverges.
+
+It remains to exclude partial energy loss. Suppose a minimizing sequence has weak
+limit $v$ of energy $\theta\in(0,1)$. Put $v_0=v/\sqrt\theta$. The almost sharp
+inequality and Br\'ezis--Lieb give
+\[
+\limsup\|u_j\|_p^2
+ \le \bigl[(\theta\|v_0\|_p^2)^{p/2}+((1-\theta)/S)^{p/2}\bigr]^{2/p}
+ <\theta\|v_0\|_p^2+(1-\theta)/S .
+\]
+Thus the limiting numerator in~\eqref{eq:stab}, after extraction, is strictly
+greater than
+$\theta(1-Y\|v_0\|_p^2)+(1-\theta)b_0$, which is at least
+$c_\gamma[\theta(1-t(v_0))^{\gamma/2}+1-\theta]$, even if $v_0\in\mathcal O$.
+Convexity bounds this last expression below by $c_\gamma(1-\theta
+t(v_0))^{\gamma/2}$. The denominator tends to $(1-\theta t(v_0))^{\gamma/2}>0$ by
+compact $L^1$ convergence. This contradicts minimality.
+
+In the open interval in part (iii) neither $t\to0$ nor $t\to1$ is possible, so
+convergence is strong to a test off the cone. Finally at the stated finite
+transition take a sequence with $\expon\to\Gamma$. Both limiting ends of the
+$t$-interval are excluded by strict separation. Thus it minimizes~\eqref{eq:stab} at
+$\Gamma$ and converges strongly up to extraction by the same argument. A single
+bubble also minimizes in the limit.
+\end{proof}
+
+\newpage
+\subsection{Comparison of Green function conventions}\label{sec:unit}
+To compare with the sufficient condition stated in \cite[Theorem 1.4]{AKRW},
+we isolate the choice $v=0$ in \eqref{eq:mass}.
+Use $LG_x^\delta=\delta_x$ and let
+\[
+Q_x=\sup_{h\in\mathcal O_1}
+       \left(\int_M h^{p-1}G_x^\delta\dd V\right)^2 .
+\]
+The kernel is positive. Indeed, in the metric of a positive Yamabe
+minimizer the conformal Laplacian has positive constant potential,
+so the maximum principle gives positivity, which transfers by
+conformal covariance. Since $G_x=\omega G_x^\delta$ and
+$m_x=\omega m_x^\delta$, the ratio at $v=0$ in~\eqref{eq:mass} is
+\[
+\frac{\omega m_x}{T(G_x)^2}
+   =\frac{\omega^2 m_x^\delta}{Y\omega^2Q_x}
+   =\frac{m_x^\delta}{YQ_x}.
+\]
+The corresponding test from \eqref{eq:recovery} has negative first correction in~\eqref{eq:exact} precisely
+when $m_x^\delta>\gamma(S-Y)Q_x/2$. Optimizing over $v$ gives~\eqref{eq:correction}.
+
+The two expressions for the rescaled stability mass in
+the introduction of \cite{AKRW} and its equation (5.6) have different
+normalizing factors. With $\alpha_n=[n(n-2)]^{(n-2)/4}$, the bubble
+in that equation is $U_1=\alpha_n U$, so
+$\|U_1\|_p^2=\alpha_n^2|S^n|^{(n-2)/n}/2^{n-2}$ by stereographic
+projection. The respective multipliers of $Q_x$ are therefore
+\[
+\frac{\alpha_n^2\omega^2}{|S^n|^{(n-2)/n}}
+ \qquad\text{and}\qquad
+ \frac{2^{n-2}\omega^2}{|S^n|^{(n-2)/n}}.
+\]
+Our formulas~\eqref{eq:mass} and~\eqref{eq:correction} follow directly from the flux in~\eqref{eq:green},
+the energy calculation~\eqref{eq:finite}--\eqref{eq:onesided} and the projection
+identity~\eqref{eq:exact}.
+Neither multiplier is used as an input.
+
+\section{Sharp asymptotics for large stability exponents}\label{sec:large}
+
+Throughout this section assume $n\ge6$ and $W\not\equiv0$. We compute the approach
+to $b_0$ in~\eqref{eq:stab}. For a full bubble the part far from the core supplies
+most of the projection onto the cone. That part can be reduced at a cost in gradient
+energy. The optimal comparison therefore takes place at a second radius, much larger
+than the concentration scale but tending to zero.
+
+Use the constants
+\begin{equation}\label{eq:cost}
+\begin{gathered}
+ \xi(x)=\sqrt Y\max_{h\in\mathcal O_1} h(x)^{p-1},\qquad
+ \kappa(x)=\frac{S-Y}{2Y}\xi(x)^2,\\
+ R_x=\left(\frac{2n(n-2)(n+2)}{\omega\kappa(x)}\right)^{1/(n+2)},
+ \qquad K(x)=\frac{n\omega}{2} R_x^{2-n},\\
+ A(x)=
+ \begin{cases}
+ H_n F(x)^2 & n\ge7,\\
+ \cc_6|S^5| F(x)^2/72 & n=6.
+ \end{cases}
+ \end{gathered}
+\end{equation}
+As in Section~\ref{sec:mass}, $\omega=(n-2)|S^{n-1}|$.
+The radius $\rho$ below is distinct from the chart multiplier $\rho_x$.
+The functions $\xi,K$ are continuous and bounded away from zero by
+Section~\ref{sec:stability}. In particular the coefficients below use the full set
+of minimizers, without a uniqueness or nondegeneracy condition.
+
+\newpage
+\begin{theorem}[The gap and the outer profile]\label{thm:large}
+Suppose $n\ge6$ and $W_g\not\equiv0$. There are optimizers for
+all sufficiently large $\gamma$. Let $\rho=\gamma^{-1/(n+2)}$ and write $\rho_j=\rho(\gamma_j)$ for a sequence of exponents.
+
+To state the profile assertions, take optimizers
+$\tilde u_j\ge0$, $E(\tilde u_j)=1$, along $\gamma_j\to\infty$.
+Normalize first by taking $\tilde u_j/\|\tilde u_j\|_p$, then apply
+the positive fit~\eqref{eq:fit}. Thus both $u_j$ and $w_j$ below are in the
+amplitude-one normalization
+\[
+u_j=B_{\lambda_j,x_j}+w_j,\qquad
+ \tilde u_j=d_j u_j,\qquad d_j\longrightarrow (SP)^{-1/2}.
+\]
+For $n\ge7$, set $\lambda_*=\rho^{(n-2)/(n-6)}$. Then
+\begin{equation}\label{eq:powerlimit}
+\lim_{\gamma\to\infty}\frac{b_0-c_\gamma}{\lambda_*^4}
+ =\frac{Y}{S^2 P}\max_{x\in M,\,L\ge0}
+             \{A(x)L^4-K(x)L^{n-2}\}>0 .
+\end{equation}
+The ratios $\lambda_j/\lambda_{*,j}$ stay bounded above and away from zero. Every
+limiting pair $(x,L)$ of centers and scale ratios maximizes the expression
+in~\eqref{eq:powerlimit}. At such a pair $L^{n-6}=4A(x)/((n-2)K(x))$.
+
+In dimension six, with $\rho=\gamma^{-1/8}$,
+\begin{equation}\label{eq:loglimit}
+\lim_{\gamma\to\infty}
+ \frac{\log(1/(b_0-c_\gamma))}{\sqrt\gamma}
+ =4\,\min_{x:A(x)>0}\frac{K(x)}{A(x)}.
+\end{equation}
+The centers approach the minimizing set and $\log(1/\lambda)/\sqrt\gamma$ tends to
+$\min_{A>0}K/A$. The minimum exists because $K>0$ and the ratio diverges on approach
+to a zero of $A$.
+
+In either case, along any subsequence with limiting center $x$, after
+further extraction the fitted error satisfies
+\[
+\left\|\frac{w_j}{\eta_j}-
+ \rho_{x_j}(z)\chi(z)\rho_j^{-a}V_{R_x}(z/\rho_j)\right\|_E\longrightarrow0,
+ \qquad \eta_j=(\lambda_j/\rho_j)^a ,
+\]
+where the second function is extended by zero and $V_{R_x}$ is the minimizer
+of~\eqref{eq:exterior} given below.
+\end{theorem}
+
+The constants respect conformal covariance. Under $g\mapsto fg$,
+the weights of $\xi$, $K$ and $A$ are $f^{-(n+2)/4}$, $f^{-(n-2)/2}$
+and $f^{-2}$, respectively. Hence $L\mapsto\sqrt{f(x)}L$ preserves
+the expression optimized in~\eqref{eq:powerlimit}, and $K/A$ is invariant at six.
+
+To prove the theorem, we first solve the variational problem at the
+outer radius. We transplant the minimizer to obtain sharp tests and
+then show that every optimizer must use the same two radii. Finally
+we separate the energy at these radii to recover the full profile.
+
+\subsection{The Euclidean problem at the outer radius}\label{sec:outside}
+
+Outside its core, the bubble has leading term $\lambda^a r^{2-n}$.
+A correction at radius $\rho$ that cancels this tail has energy
+of order $(\lambda/\rho)^{2a}$. The squared projection of the part
+inside $\rho$, multiplied by $\gamma$, has order
+$\gamma\lambda^{2a}\rho^4$. Balancing these orders gives
+$\gamma\rho^{n+2}=1$. Put $h_0(y)=|y|^{2-n}$. The exact minimum over $V\in\dot
+H^1(\R^n)$ of
+\begin{equation}\label{eq:exterior}
+\int |\nabla V|^2+\kappa(x)\left(\int |h_0+V|\right)^2
+\end{equation}
+is $K(x)$, assigning infinite value when the second integral diverges. With $R=R_x$,
+the unique minimizer is
+\[
+V_R(y)=
+ \begin{cases}
+ -\frac n2 R^{2-n}+\frac{n-2}{2}R^{-n}|y|^2 & |y|\le R,\\
+ -|y|^{2-n} & |y|>R .
+ \end{cases}
+\]
+The values and normal derivatives agree at $R$, so no surface
+measure enters $\Delta_0V_R$. The radial derivative of $h_0+V_R$
+is negative for $0<|y|<R$ and the sum is zero outside, hence positive
+inside. Radial integration and the choice of $R$ give
+\[
+m_R=\int |h_0+V_R|=\frac{\omega R^2}{2(n+2)},\qquad
+ \Delta_0 V_R=n(n-2)R^{-n}\mathbf{1}_{B_R}
+             =\kappa(x)m_R\mathbf{1}_{B_R}.
+\]
+Write $\mathcal J_x$ for~\eqref{eq:exterior}. For every finite competitor,
+$\int|h_0+V|-m_R\ge\int_{B_R}(V-V_R)$. The supporting line of the
+square at $m_R$ and integration by parts give
+\[
+\begin{aligned}
+ \mathcal J_x(V)-\mathcal J_x(V_R)
+ &\ge \int|\nabla(V-V_R)|^2
+       +2\int(\kappa(x)m_R\mathbf{1}_{B_R}-\Delta_0V_R)(V-V_R)\\
+ &=\int|\nabla(V-V_R)|^2 .
+\end{aligned}
+\]
+This proves uniqueness even among signed, nonradial competitors. Integration by
+parts extends by density since the source is bounded with compact support. Direct
+radial integration gives $\int|\nabla V_R|^2=\omega R^{2-n}(1+(n-2)/(n+2))$, and
+adding $\kappa(x)m_R^2$ gives~\eqref{eq:cost}.
+
+\subsection{Matching tests}\label{sec:tests}
+
+Use a center $x$ with $A(x)>0$ and the hatted chart from Section~\ref{sec:fit}. For
+$n\ge7$ take $\lambda=L\lambda_*$ with fixed $L>0$, and for $n=6$ take
+$\lambda=\exp(-L\sqrt\gamma)$ with fixed $L>0$. For these tests $w$ denotes a
+prescribed correction, without any orthogonality requirement. Define
+\[
+\eta=(\lambda/\rho)^a,\qquad
+ w(z)=\rho_x(z)\chi(z)\rho^{-a}\eta V_{R_x}(z/\rho),\qquad
+ u=|B+w|.
+\]
+Before taking the absolute value, in hatted coordinates at radius $\rho$,
+\begin{equation}\label{eq:rescale}
+\frac{\rho^a}{\eta}\frac{B(\rho y)+w(\rho y)}{\rho_x(\rho y)}
+ =\chi(\rho y)\left[((\lambda/\rho)^2+|y|^2)^{-a}+V_{R_x}(y)\right].
+\end{equation}
+One has $E(w)/\eta^2\to\int|\nabla V_{R_x}|^2$. Indeed the metric tends to the
+identity on fixed scaled balls, $V_{R_x}$ has finite gradient and $L^2$ norms, and
+the scaled cutoff derivative is $O(\rho)$. The scalar curvature term after scaling
+is $O(\rho^2\int V_{R_x}^2)$. Also
+\begin{equation}\label{eq:projection}
+\frac{T(u)}{\eta\rho^{a+2}}\longrightarrow \xi(x)m_{R_x}.
+\end{equation}
+For this limit the right hand side of~\eqref{eq:rescale} converges in $L^1$ to
+$h_0+V_{R_x}$. Locally this follows by domination with the integrable singularity.
+Outside the fixed ball of radius $R_x$, the absolute difference of the two powers is
+bounded by $C(\lambda/\rho)^2 |y|^{-n}$ up to the cutoff radius $O(1/\rho)$. Its
+integral is $O((\lambda/\rho)^2(1+|\log\rho|))=o(1)$ for both scale choices. The
+volume, chart factors and the family of weights in $T$ are uniformly bounded and
+converge on bounded scaled balls to their central values, uniformly over that
+compact family. This proves~\eqref{eq:projection}.
+
+Set $\delta=\lambda^2$ for $n\ge7$ and $\delta=\lambda^2\sqrt{\ell}$ for six. For
+these tests $\eta$ is comparable to $\delta$ with constants depending on $L$,
+and $\|R_B\|_{E^*}=o(\delta)$ by~\eqref{eq:residual}. By convexity of the squared critical norm,
+\[
+D(u)=D(B+w)\ge D(B)-2\langle R_B,w\rangle-E(w).
+\]
+The Taylor formula at the end of Section~\ref{sec:fit} and H\"older's inequality bound the
+quadratic terms by $O(E(w))$ without using orthogonality. Thus $D(u)=O(\delta^2)$
+and $E(u)\to SP$. In particular the tests are off the cone for large $\gamma$, as
+their Yamabe quotients tend to $S>Y$.
+
+Since $\gamma\rho^{2a+4}=1$, \eqref{eq:projection} gives $\gamma t=O(\delta^2)$.
+Taylor expansion of~\eqref{eq:exact}, valid whenever these bounds hold, yields
+\begin{equation}\label{eq:taylor}
+b_0-\mathcal S_\gamma(u)
+ =\frac{Y}{S^2P}\left[D(u)-\frac{S-Y}{2Y}\gamma T(u)^2\right]+o(\delta^2).
+\end{equation}
+Indeed $(1-t)^{\gamma/2}=1-\gamma t/2+O((\gamma t)^2)$ for small $\gamma t$ and
+$\gamma\ge2$. Equations~\eqref{eq:expansion}, \eqref{eq:exterior}
+and~\eqref{eq:taylor} prove
+\begin{equation}\label{eq:test}
+b_0-c_\gamma\ \ge\ \frac{Y}{S^2P}
+       [A(x)\delta^2-K(x)\eta^2]+o(\delta^2).
+\end{equation}
+For $n\ge7$, $\delta^2=L^4\lambda_*^4$ and $\eta^2=L^{n-2}\lambda_*^4$, giving the
+lower bound in~\eqref{eq:powerlimit}.
+
+In dimension six, $\delta^2=L\sqrt\gamma\exp(-4L\sqrt\gamma)$ and
+$\eta^2=\delta^2/L$. Hence any $L>K(x)/A(x)$ gives
+$b_0-c_\gamma\ge c_{x,L}\sqrt\gamma\exp(-4L\sqrt\gamma)$ for large $\gamma$. This
+gives the upper bound on the logarithm in~\eqref{eq:loglimit}.
+
+\subsection{Bounds on the concentration scale}\label{sec:scales}
+
+Let $\gamma_j\to\infty$ and start with energy-unit optimizers $\tilde u=\tilde u_j$,
+which exist for all sufficiently large exponents by Theorem~\ref{thm:transition}.
+Suppress $j$. For a fixed $\gamma'>\gamma_{\mathrm{loc}}$ we have $c_{\gamma'}>0$,
+since it is attained off the cone. The bound
+\[
+b_0>\mathcal S_\gamma(\tilde u)\ge
+ c_{\gamma'}(1-t)^{-(\gamma-\gamma')/2}
+\]
+forces $t\to0$. With $E=1$ this gives weak nullity.
+
+By~\eqref{eq:exact}, $D(\tilde u)>0$, and the almost sharp inequality gives
+$D(\tilde u)\to0$. Thus $\gamma t\to0$ by~\eqref{eq:exact} and
+$(1-t)^{\gamma/2}\le\exp(-\gamma t/2)$.
+
+In particular $\|\tilde u\|_p^2\to1/S$. Normalize first in $L^p$
+and then use~\eqref{eq:fit}, whose multiplier is positive by nonnegativity and
+tends to $\sqrt P$. Thus $u=B+w$ has $E(u)\to SP$ and
+$\tilde u=d_j u$ with $d_j\to1/\sqrt{SP}$, as claimed.
+All remaining estimates use $u$ and $w$ in this fit.
+Equations~\eqref{eq:coercive}, \eqref{eq:expansion}--\eqref{eq:wsize}
+and~\eqref{eq:exact} give
+\begin{equation}\label{eq:opt}
+E(w)=O(\delta^2),\qquad \gamma T(u)^2=O(D(u))=O(\delta^2),
+ \qquad 0<b_0-c_\gamma\le C \delta^2 .
+\end{equation}
+Here $\delta$ is defined as before, now using the fitted $\lambda$. The second
+estimate follows because $1-\exp(-\gamma t/2)\ge\gamma t/4$ eventually.
+
+We first bound the projection from below using a small annulus. Put $r'=c_0\lambda
+\delta^{-1/a}$ for a small constant $c_0>0$, with $\delta$ as in~\eqref{eq:opt}.
+Then $r'\to0,\ r'/\lambda\to\infty$, including at six where
+$r'=c_0\ell^{-1/4}$. The bubble integral on the half annulus $r'/2<r<r'$ is at least
+$c\lambda^a(r')^2$. The $L^1$ error there is at most $C \delta(r')^{a+2}$
+by~\eqref{eq:opt} and H\"older. The ratio is at most
+$C\delta(r')^a/\lambda^a=Cc_0^a$, which we make smaller than $1/2$. The uniform
+positive lower bound of the weights yields $T(u)\ge c_1\lambda^a(r')^2$. Since
+$\lambda^a=c_0^{-a}\delta(r')^a$, \eqref{eq:opt} implies
+$\gamma\delta^2(r')^{n+2}\le C\delta^2$ and hence $r'\le C\rho$. Thus
+\[
+\eta=(\lambda/\rho)^a\le C \delta .
+\]
+For $n\ge7$ this is $\lambda\le C\lambda_*$, while the positive lower bound
+in~\eqref{eq:test} and~\eqref{eq:opt} give $\lambda\ge c\lambda_*$. For $n=6$ we
+obtain $\ell\ge c\sqrt\gamma$. Conversely~\eqref{eq:test} with one admissible $L$,
+together with~\eqref{eq:opt}, gives $4\ell-\log\ell\le4L\sqrt\gamma+O(1)$, hence
+$\ell\le C\sqrt\gamma$. In both cases $\delta,\eta$ are comparable and
+$\lambda/\rho\to0$.
+
+\subsection{Energy separation and convergence of the profile}
+
+Take a subsequence with $x_j\to x$ and with the scale ratios from
+Section~\ref{sec:scales} converging to positive finite limits. Put $v_j=w_j/\eta_j$.
+This is bounded in $H^1$, and we extract a weak limit $v$ there. As in
+Lemma~\ref{thm:fit}, cut off $v_j/\rho_{x_j}$ and rescale with the critical
+amplitude at both radii $\lambda_j$ and $\rho_j$, obtaining weak homogeneous
+gradient limits $Z$ and $V$, respectively. In these coordinates the rescaling at
+radius $r_j$ means multiplying by $r_j^a$ and evaluating at $r_j y$. Local $L^2$
+convergence holds along the subsequence. One has
+\[
+\liminf E(v_j)\ge E(v)+\int |\nabla Z|^2+\int|\nabla V|^2.
+\]
+Indeed split off $v$, whose rescalings vanish locally in $L^p$. The remainder tends
+to zero in $L^2(M)$, so only its gradient contributes to its limiting energy. The
+two annuli $\{r_j/L<|z|<Lr_j\}$ for the two radii are disjoint for each fixed $L>1$
+eventually. The metric coefficients tend to the identity there and the derivatives
+of the chart multipliers times the remainder vanish in $L^2$. Apply lower
+semicontinuity on each annulus, then let $L\to\infty$.
+
+The bubble potential in the Taylor expansion of Section~\ref{sec:fit} depends in the
+limit only on $Z$, by the H\"older tail estimate there. Its contribution divided by
+$\eta^2$ is bounded in the limit by $n/(n+4)\int|\nabla Z|^2$, since $v_j$ has the
+same orthogonality as $w_j$. The linear residual is $o(\eta^2)$
+by~\eqref{eq:residual} and comparability. Therefore
+\begin{equation}\label{eq:separation}
+\limsup\frac{D(u)-D(B)}{\eta^2}\le-\int|\nabla V|^2 .
+\end{equation}
+In the rescaling of~\eqref{eq:rescale} the bubble converges locally in $L^1$ to
+$h_0$, and the error now converges locally in $L^1$ to $V$. Use a fixed weight from
+$T$ attaining $\xi(x)$, restrict to any bounded scaled ball and then let its radius
+tend to infinity. Only one maximizing weight at the limiting point is needed. This
+proves
+\[
+\liminf\frac{T(u)}{\eta\rho^{a+2}}\ge\xi(x)\int |h_0+V|.
+\]
+The integral is finite by~\eqref{eq:opt}. Equations~\eqref{eq:exterior},
+\eqref{eq:taylor} and~\eqref{eq:separation} give the matching upper bound
+\begin{equation}\label{eq:match}
+b_0-c_\gamma\le \frac{Y}{S^2P}
+        [A(x)\delta^2-K(x)\eta^2]+o(\delta^2)
+\end{equation}
+along this subsequence, in the sense of the limsup after division by $\delta^2$.
+
+In dimensions at least seven let $\lambda/\lambda_*\to L>0$.
+Dividing~\eqref{eq:match} by $\lambda_*^4$ bounds the upper limit by
+$Y(A(x)L^4-K(x)L^{n-2})/(S^2P)$. The reverse bound
+\eqref{eq:test} holds for every pair with $A(x)>0$ and $L>0$.
+The maximum is positive by taking $L$ small at one such point, and
+it is attained since $K$ has a positive minimum. Thus the limiting
+pair realizes that maximum. Differentiation in $L$ gives the
+identity in Theorem~\ref{thm:large} and proves~\eqref{eq:powerlimit}.
+
+In dimension six let $L'$ be a subsequential limit of $\ell/\sqrt\gamma$. Since
+$\eta^2/\delta^2\to1/L'$, positivity and~\eqref{eq:match} force $A(x)>0$ and $L'\ge
+K(x)/A(x)$. On the other hand~\eqref{eq:opt} implies
+\[
+\log(1/(b_0-c_\gamma))\ge4\ell-\log\ell-O(1).
+\]
+Together with the upper bound on this logarithm from~\eqref{eq:test}, it follows
+that $L'$ equals the minimum in~\eqref{eq:loglimit} without the factor four, and the
+center minimizes the ratio. This proves~\eqref{eq:loglimit}.
+
+\paragraph{Strong convergence of the outer correction.} To obtain the profile
+statement, extract limits also for the bounded real quantities $E(v_j)$ and
+$T(u_j)/(\eta_j\rho_j^{a+2})$. Write
+\[
+d_*=\lim E(v_j)-E(v)-\int|\nabla Z|^2-\int|\nabla V|^2\ge0.
+\]
+In~\eqref{eq:separation} the upper bound can be decreased further by
+$d_*+E(v)+\frac4{n+4}\int|\nabla Z|^2$.
+All inequalities from~\eqref{eq:separation} to~\eqref{eq:match} must be equalities
+at leading order. Indeed, in dimensions at least seven~\eqref{eq:powerlimit}
+realizes precisely the upper bound for the limiting pair, while in dimension six
+both sides of~\eqref{eq:match} divided by $\delta^2$ tend to zero by the limiting
+ratio just proved and positivity. In either case $\eta^2/\delta^2$ has a positive
+finite limit. Hence $d_*=0,\ v=0,\ Z=0$ and $V$
+minimizes~\eqref{eq:exterior}. By uniqueness $V=V_{R_x}$ and $\lim
+E(v_j)=\int|\nabla V_{R_x}|^2$.
+
+The comparison functions $\rho_{x_j}\chi\rho_j^{-a}V_{R_x}(\cdot/\rho_j)$ have
+energies tending to this same number by Section~\ref{sec:tests}. Their energy
+pairing with $v_j$ tends to it as well. For a smooth compactly supported Euclidean
+profile this pairing limit follows by rescaling and weak convergence at radius
+$\rho_j$. Approximate $V_{R_x}$ in $H^1(\R^n)$ by such profiles, using that the
+rescaling with cutoff maps this space boundedly to the energy space uniformly in
+$j$, by the product rule. Polarization now gives the asserted norm convergence. \qed
+
+\section*{Scope of the arithmetic checks}
+The accompanying Python program checks rational identities in the
+dimension, polynomial signs after translation, the low-dimensional
+exceptions, and the algebra of the moment recurrence, the Lorentz
+coefficient and the two scalar optimizations. It also checks matching,
+mass and energy for the radial correction at unit radius and the scaling
+powers in Theorem~\ref{thm:large}. For the diagonal Weyl tensor in
+Section~\ref{sec:jet} it checks component identities in dimensions
+nine and twelve and evaluates additional contractions at two vectors
+in each dimension. These are finite tests of the example. The general
+tensor identities, integral evaluations, elliptic estimates and
+compactness arguments are proved analytically.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{5pt plus 1pt}
+\bibitem{AKRW}
+J.~H. Andrade, T.~K\"onig, J.~Ratzkin and J.~Wei,
+\emph{Existence of Yamabe stability optimizers},
+preprint (2026), \href{https://arxiv.org/abs/2608.10324}{arXiv:2608.10324}.
+
+\bibitem{BE}
+G.~Bianchi and H.~Egnell,
+\emph{A note on the Sobolev inequality},
+J. Funct. Anal. \textbf{100} (1991), no.~1, 18--24.
+\doi{10.1016/0022-1236(91)90099-Q}.
+
+\bibitem{BL}
+H.~Br\'ezis and E.~H. Lieb,
+\emph{A relation between pointwise convergence of functions and convergence
+of functionals}, Proc. Amer. Math. Soc. \textbf{88} (1983), no.~3,
+486--490. \doi{10.1090/S0002-9939-1983-0699419-3}.
+
+\bibitem{DD}
+Z.~Djadli and O.~Druet,
+\emph{Extremal functions for optimal Sobolev inequalities on compact manifolds},
+Calc. Var. Partial Differential Equations \textbf{12} (2001), no.~1,
+59--84. \doi{10.1007/s005260000044}.
+
+\bibitem{ENS}
+M.~Engelstein, R.~Neumayer and L.~Spolaor,
+\emph{Quantitative stability for minimizing Yamabe metrics},
+Trans. Amer. Math. Soc. Ser. B \textbf{9} (2022), no.~13, 395--414.
+\doi{10.1090/btran/111}.
+
+\bibitem{Frank}
+R.~L. Frank,
+\emph{Degenerate stability of some Sobolev inequalities},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{39} (2022),
+no.~6, 1459--1484. \doi{10.4171/AIHPC/35}.
+
+\bibitem{LP}
+J.~M. Lee and T.~H. Parker, \emph{The Yamabe problem},
+Bull. Amer. Math. Soc. (N.S.) \textbf{17} (1987), no.~1,
+37--91. \doi{10.1090/S0273-0979-1987-15514-5}.
+
+\bibitem{LRshort}
+Y.~Y. Li and T.~Ricciardi,
+\emph{A sharp Sobolev inequality on Riemannian manifolds},
+C. R. Math. Acad. Sci. Paris \textbf{335} (2002), no.~6,
+519--524. \doi{10.1016/S1631-073X(02)02529-3}.
+
+\bibitem{LR}
+Y.~Y. Li and T.~Ricciardi,
+\emph{A sharp Sobolev inequality on Riemannian manifolds},
+Commun. Pure Appl. Anal. \textbf{2} (2003), no.~1,
+1--31. \doi{10.3934/cpaa.2003.2.1}.
+
+\bibitem{Robert}
+F.~Robert, \emph{Critical functions and optimal Sobolev inequalities},
+Math. Z. \textbf{249} (2005), no.~3, 485--492.
+\doi{10.1007/s00209-004-0708-2}.
+\end{thebibliography}
+\end{document}

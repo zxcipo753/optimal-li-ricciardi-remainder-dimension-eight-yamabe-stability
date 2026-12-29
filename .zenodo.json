@@ -1,0 +1,27 @@
+{
+  "title": "Compactness for the optimal Li–Ricciardi remainder and asymptotics for Yamabe stability",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "On a closed connected manifold with Yamabe constant strictly between zero and that of the sphere, we study the least coefficient of the squared L<sup>2n/(n+2)</sup> norm in the sharp Sobolev inequality for the conformal Laplacian. We prove that every normalized maximizing sequence is precompact through dimension eight. In dimension nine and higher, every such class in which the Weyl tensor is not identically zero admits metrics for which the coefficient is unattained. Any point of nonzero Weyl curvature can be prescribed as the unique concentration point. The transition follows by balancing the Dirichlet cost of truncating a bubble against the gain in its lower norm. We determine the concentration level, prove sharp Weyl-weighted estimates, and optimize the regular part of the Green profile in the low-dimensional and locally conformally flat cases. When the Weyl tensor is not identically zero, we also determine how the best Yamabe stability constant approaches the one-bubble level as the distance exponent γ grows. The gap is asymptotic to an explicit positive multiple of γ<sup>−4(n−2)/((n+2)(n−6))</sup> for n ≥ 7. In dimension six we compute the leading coefficient of √γ in the logarithm of the reciprocal gap.",
+  "keywords": [
+    "conformal Laplacian",
+    "sharp Sobolev inequalities",
+    "Yamabe stability",
+    "Weyl curvature",
+    "concentration compactness"
+  ]
+}
